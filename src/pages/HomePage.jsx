@@ -18,6 +18,7 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import GraphicScrollStackSection from '../components/GraphicScrollStackSection';
 import DailyUiVelocitySection from '../components/DailyUiVelocitySection';
+import GuestbookSection from '../components/GuestbookSection';
 import {
   YellowTopLeftHand,
   GreenTopRightHand,
@@ -91,7 +92,7 @@ const FEATURED_FOLDERS = [
     to: '/work/samsgec',
     tags: ['SYSTEMS UX', 'AUTOMATION'],
     darkCard: true,
-    renderMedia: () => <SamsgecVisual compact />,
+    renderMedia: () => <SamsgecVisual />,
   },
 ];
 
@@ -255,7 +256,13 @@ export default function HomePage() {
     });
     const t = setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 140);
+      if (window.location.hash) {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }, 180);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(t);
@@ -1066,7 +1073,7 @@ export default function HomePage() {
                       bgColor={project.bgColor}
                       textColor={project.textColor}
                     >
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 p-5 sm:p-6 md:p-9 h-[540px] sm:h-[580px] lg:h-[560px] overflow-hidden">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 p-5 sm:p-6 md:p-9 items-stretch">
                         <div className="lg:col-span-5 flex flex-col justify-between min-h-0">
                           <div>
                             <div className="flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[-0.02em] opacity-85">
@@ -1077,7 +1084,7 @@ export default function HomePage() {
                               <span>{project.date}</span>
                             </div>
 
-                            <h3 className="mt-3 sm:mt-4 font-editorial text-[clamp(1.85rem,4vw,3.6rem)] font-medium leading-[1.06] tracking-[-0.03em]">
+                            <h3 className="mt-3 sm:mt-4 font-editorial text-[clamp(1.85rem,3.4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.03em]">
                               {project.title}
                             </h3>
 
@@ -1087,7 +1094,7 @@ export default function HomePage() {
                                 className="mt-1 h-5 w-6 sm:h-6 sm:w-7 shrink-0"
                               />
 
-                              <p className="font-editorial text-[16px] sm:text-[19px] md:text-[24px] lg:text-[27px] font-medium leading-[1.25] tracking-[-0.02em] opacity-95">
+                              <p className="font-editorial text-[16px] sm:text-[19px] md:text-[23px] lg:text-[24px] xl:text-[27px] font-medium leading-[1.25] tracking-[-0.02em] opacity-95">
                                 {project.hook}
                                 <QuoteIllustration
                                   dark={project.darkCard}
@@ -1114,16 +1121,16 @@ export default function HomePage() {
                           </div>
                         </div>
 
-                        <div className="lg:col-span-7 flex items-stretch p-1 sm:p-1.5 min-h-0 h-[230px] sm:h-[260px] lg:h-full">
+                        <div className="lg:col-span-7 flex items-center p-1 sm:p-1.5 min-h-0">
                           <SelectionBox
                             color={project.selectionColor}
                             strokeWidth={2}
                             handleFill={project.handleFill}
                             handleBorder={project.handleBorder}
                             handleSize={18}
-                            className="w-full h-full overflow-visible transition-transform duration-300 group-hover:scale-[1.01]"
+                            className="w-full aspect-square sm:aspect-[4/3] lg:aspect-[6/5] overflow-visible transition-transform duration-300 group-hover:scale-[1.01]"
                           >
-                            <div className="relative h-full w-full overflow-hidden">
+                            <div className="absolute inset-0 overflow-hidden">
                               <div
                                 className="absolute right-3 top-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-tight"
                                 style={{
@@ -1467,6 +1474,9 @@ export default function HomePage() {
 
             {/* ==================== 7. DAILY UI WORKS (VELOCITY GALLERY · FULL-BLEED · OUR GRID CANVAS) ==================== */}
             <DailyUiVelocitySection onOpenLightbox={setLightbox} />
+
+            {/* ==================== 8. INTERACTIVE GUESTBOOK & DOODLE WALL ==================== */}
+            <GuestbookSection />
           </>
         )}
       </main>

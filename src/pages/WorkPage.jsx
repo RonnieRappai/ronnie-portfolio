@@ -45,7 +45,7 @@ export default function WorkPage() {
     {
       ...CASE_STUDIES[1],
       tab: 'PRODUCT UX · WEB APP',
-      renderPreview: () => <SamsgecVisual compact />,
+      renderPreview: () => <SamsgecVisual />,
     },
   ];
 
@@ -79,7 +79,7 @@ export default function WorkPage() {
                   textColor="#111212"
                 >
                   <div className="p-5 md:p-7 flex flex-col justify-between">
-                    <div className="h-[290px] sm:h-[330px] w-full overflow-hidden border border-[#111212]/10 bg-white">
+                    <div className="aspect-square sm:aspect-[4/3] md:aspect-[5/4] w-full overflow-hidden border border-[#111212]/10 bg-white">
                       {item.renderPreview()}
                     </div>
 

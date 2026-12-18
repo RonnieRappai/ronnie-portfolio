@@ -62,7 +62,7 @@ export function SelectionBox({
     >
       {tag && (
         <span
-          className="absolute -top-7 left-0 inline-flex items-center px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-tight"
+          className="absolute -top-7 left-0 inline-flex items-center justify-center px-2.5 py-1 text-center font-mono text-[11px] font-medium uppercase leading-none tracking-tight"
           style={{ backgroundColor: tagBg, color: tagText }}
         >
           {tag}
@@ -420,6 +420,10 @@ export function ViewProjectLink({ to, light = false, asLabel = false }) {
 export function RuriPrimaryButton({
   href,
   to,
+  onClick,
+  type = 'button',
+  disabled = false,
+  launcher = false,
   label = 'DOWNLOAD RESUME',
   download = false,
   className = '',
@@ -463,13 +467,28 @@ export function RuriPrimaryButton({
     </>
   );
 
-  const sharedClasses = `group relative inline-flex h-[46px] min-w-[194px] sm:h-[50px] sm:min-w-[214px] lg:h-[54px] lg:min-w-[236px] items-center justify-between border-2 border-[#111212] bg-[#111212] overflow-hidden select-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#36C5F0] focus-visible:outline-offset-4 ${className}`;
+  const sharedClasses = `group relative inline-flex h-[46px] min-w-[194px] sm:h-[50px] sm:min-w-[214px] lg:h-[54px] lg:min-w-[236px] items-center justify-between border-2 border-[#111212] bg-[#111212] overflow-hidden select-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#36C5F0] focus-visible:outline-offset-4 disabled:opacity-60 ${className}`;
 
   if (to) {
     return (
       <Link to={to} data-cursor-invert="true" className={sharedClasses}>
         {inner}
       </Link>
+    );
+  }
+
+  if (onClick || type === 'submit') {
+    return (
+      <button
+        type={type}
+        onClick={onClick}
+        disabled={disabled}
+        data-launcher={launcher ? 'true' : undefined}
+        data-cursor-invert="true"
+        className={sharedClasses}
+      >
+        {inner}
+      </button>
     );
   }
 

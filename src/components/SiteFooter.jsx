@@ -207,6 +207,11 @@ export default function SiteFooter() {
                     Playground
                   </Link>
                 </li>
+                <li>
+                  <Link to="/#guestbook" className="hover:text-[#36C5F0] hover:underline">
+                    Guestbook
+                  </Link>
+                </li>
               </ul>
             </div>
 

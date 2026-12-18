@@ -34,6 +34,7 @@ export default function App() {
           <Route path="/journal" element={<JournalPage />} />
           <Route path="/graphicdesign" element={<GraphicDesignPage />} />
           <Route path="/playground" element={<GraphicDesignPage />} />
+          <Route path="/guestbook" element={<Navigate to="/#guestbook" replace />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/classmate" element={<Navigate to="/work/desh-keyboard" replace />} />
           <Route path="/enigma" element={<Navigate to="/work/samsgec" replace />} />

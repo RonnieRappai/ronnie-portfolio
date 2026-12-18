@@ -1,82 +1,202 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { Gear, CirclesThreePlus, Sparkle } from '@phosphor-icons/react';
+import {
+  ArrowUpRight,
+  Briefcase,
+  CaretDown,
+  Certificate,
+  CheckCircle,
+  Gear,
+  GraduationCap,
+  Wrench,
+} from '@phosphor-icons/react';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import {
   SelectionBox,
-  PolaroidCard,
-  CursorTag,
+  RuriPrimaryButton,
+  HandUnderline,
   AmberCloverIcon,
   MagentaHourglassIcon,
 } from '../components/NudgePrimitives';
 import {
+  ABOUT_EDUCATION,
   ABOUT_EXPERIENCE,
   ABOUT_CERTIFICATIONS,
-  RESUME_ACHIEVEMENTS,
+  ABOUT_TOOLS,
   IMAGES,
+  LINKS,
 } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const WORK_PRINCIPLES = [
-  {
-    title: 'Starting with why, not what',
-    body: "Before jumping into wireframes, I want to understand what problem we're actually solving. During the Desh Keyboard audit, older adults didn't lack features—they missed Voice Typing because onboarding text went unread.",
-    bg: '#A4E5F8',
-    note: 'think first, draw later.',
-    side: 'left',
-  },
-  {
-    title: 'Designing for real constraints',
-    body: 'Whether an older parent navigating a mobile keyboard for the first time or 1,253 students crashing a university result portal at once on Samsgec, solutions have to hold up under imperfect real-world conditions.',
-    bg: '#F5DDA1',
-    note: 'empathy beats polish.',
-    side: 'right',
-  },
-  {
-    title: 'Testing with real people early',
-    body: 'Written instructions assumed everyone reads carefully. Watching family members skip straight to buttons shifted Desh Keyboard immediately toward Malayalam-first optional choices and audio guidance.',
-    bg: '#A1DFC5',
-    note: 'ship, test, listen, iterate.',
-    side: 'left',
-  },
-  {
-    title: 'Systems that scale calmly',
-    body: 'Across µLearn GEC Palakkad and Whitespace Community, I focus on reusable Figma tokens, predictable patterns, and clean engineering handoff with React and GSAP motion.',
-    bg: '#FABED1',
-    note: 'clean structure frees creativity.',
-    side: 'right',
-  },
-];
+function SectionTitle({ label, title, rightSlot = null }) {
+  return (
+    <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b-2 border-[#111212]/15 pb-6">
+      <div>
+        <span className="font-hand text-[26px] md:text-[30px] leading-none text-[#111212]">
+          {label}
+        </span>
+        <HandUnderline className="mt-0.5 mb-2.5 w-24 h-2.5 text-[#111212]" />
+        <h2 className="font-display text-[clamp(2.1rem,5vw,3.4rem)] font-normal uppercase leading-[0.94] tracking-[0.03em] text-[#111212]">
+          {title}
+        </h2>
+      </div>
+      {rightSlot}
+    </div>
+  );
+}
+
+function ToolBadgeIcon({ id }) {
+  if (id === 'figma') {
+    return (
+      <svg viewBox="0 0 38 57" className="h-9 w-9 shrink-0" aria-hidden="true">
+        <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE" />
+        <path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83" />
+        <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262" />
+        <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E" />
+        <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 36" className="h-9 w-9 shrink-0" aria-hidden="true">
+      <path d="M0 0h24v12H12L0 0Z" fill="#36C5F0" />
+      <path d="M0 12h12l12 12H0V12Z" fill="#0099FF" />
+      <path d="M0 24h12v12L0 24Z" fill="#0055FF" />
+    </svg>
+  );
+}
 
 export default function AboutPage() {
   const pageRef = useRef(null);
+  const expStageRef = useRef(null);
   const [activeDock, setActiveDock] = useState('bio');
+  const [activeExpId, setActiveExpId] = useState(ABOUT_EXPERIENCE[0].id);
+  const [mobileOpenExpId, setMobileOpenExpId] = useState(ABOUT_EXPERIENCE[0].id);
+
+  const activeExp =
+    ABOUT_EXPERIENCE.find((item) => item.id === activeExpId) || ABOUT_EXPERIENCE[0];
+
+  const pulseTarget = (el) => {
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.fromTo(
+      el,
+      { scale: 1 },
+      {
+        scale: 1.045,
+        rotation: 0,
+        duration: 0.22,
+        yoyo: true,
+        repeat: 1,
+        ease: 'power2.out',
+        clearProps: 'scale',
+      }
+    );
+  };
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const heroTl = gsap.timeline();
+        heroTl
+          .fromTo(
+            '.about-hero-note',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }
+          )
+          .fromTo(
+            '.about-hero-underline',
+            { scaleX: 0, transformOrigin: 'left center' },
+            { scaleX: 1, duration: 0.5, ease: 'power2.out' },
+            '-=0.28'
+          )
+          .fromTo(
+            '.about-hero-title',
+            { y: 34, opacity: 0, scale: 0.96 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out' },
+            '-=0.28'
+          );
+
+        gsap.to('.about-clover-spin', {
+          rotation: 360,
+          duration: 18,
+          repeat: -1,
+          ease: 'none',
+          transformOrigin: '50% 50%',
+        });
+
+        gsap.to('.about-hourglass-rock', {
+          rotation: 12,
+          duration: 2.4,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          transformOrigin: '50% 50%',
+        });
+
+        gsap.utils.toArray('.about-section-animate').forEach((section) => {
+          gsap.fromTo(
+            section,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.68,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top 90%',
+                once: true,
+              },
+            }
+          );
+        });
+
         gsap.fromTo(
-          '.about-reveal',
-          { y: 26, opacity: 0 },
+          '.about-cert-card',
+          { y: 26, opacity: 0, scale: 0.97 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.7,
-            stagger: 0.1,
+            scale: 1,
+            duration: 0.55,
+            stagger: 0.14,
             ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '#section-certifications',
+              start: 'top 84%',
+              once: true,
+            },
           }
         );
 
-        ['bio', 'story', 'work'].forEach((id) => {
+        gsap.fromTo(
+          '.about-tool-card',
+          { y: 22, opacity: 0, scale: 0.94 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.52,
+            stagger: 0.14,
+            ease: 'back.out(1.4)',
+            scrollTrigger: {
+              trigger: '#section-tools',
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+
+        ['bio', 'education', 'experience', 'certifications', 'tools'].forEach((id) => {
           ScrollTrigger.create({
             trigger: `#section-${id}`,
-            start: 'top 50%',
-            end: 'bottom 50%',
+            start: 'top 52%',
+            end: 'bottom 52%',
             onEnter: () => setActiveDock(id),
             onEnterBack: () => setActiveDock(id),
           });
@@ -84,7 +204,10 @@ export default function AboutPage() {
       });
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
-        gsap.set('.about-reveal', { y: 0, opacity: 1 });
+        gsap.set(
+          '.about-hero-note, .about-hero-underline, .about-hero-title, .about-section-animate, .about-cert-card, .about-tool-card',
+          { y: 0, opacity: 1, scale: 1, scaleX: 1 }
+        );
       });
 
       return () => mm.revert();
@@ -92,10 +215,24 @@ export default function AboutPage() {
     { scope: pageRef }
   );
 
+  // Smooth non-flickering Experience stage transition matching landing page (killTweensOf prevents hover glitch)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!expStageRef.current) return;
+    gsap.killTweensOf(expStageRef.current);
+    gsap.fromTo(
+      expStageRef.current,
+      { opacity: 0.72, y: 6 },
+      { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out', overwrite: 'auto' }
+    );
+  }, [activeExpId]);
+
   const dockItems = [
     { id: 'bio', label: 'BIO', Icon: Gear },
-    { id: 'story', label: 'STORY', Icon: CirclesThreePlus },
-    { id: 'work', label: 'WORK', Icon: Sparkle },
+    { id: 'education', label: 'EDU', Icon: GraduationCap },
+    { id: 'experience', label: 'EXP', Icon: Briefcase },
+    { id: 'certifications', label: 'CERTS', Icon: Certificate },
+    { id: 'tools', label: 'TOOLS', Icon: Wrench },
   ];
 
   const jumpTo = (id) => {
@@ -108,12 +245,15 @@ export default function AboutPage() {
     <div ref={pageRef} className="min-h-screen bg-white text-[#111212]">
       <SiteHeader />
 
-      <main className="overflow-x-hidden w-full max-w-full nudge-grid-canvas relative pt-12 pb-20">
-        {/* Left Floating Section Dock (matches /about Nudge reference) */}
+      <main className="overflow-x-hidden w-full max-w-full nudge-grid-canvas relative pt-10 sm:pt-14 pb-24">
+        {/* Left Floating Section Nav — Same Sharp Boxy Cyan-Tab Design Pattern as SiteHeader */}
         <aside
           aria-label="About page sections"
-          className="hidden xl:flex fixed left-14 top-40 z-30 flex-col gap-2 rounded-2xl border border-[#E5E7EB] bg-white p-2 shadow-lg"
+          className="hidden xl:flex fixed left-10 top-36 z-30 flex-col border-2 border-[#111212] bg-white shadow-[4px_4px_0_0_#111212]"
         >
+          <span className="inline-flex items-center justify-center border-b-2 border-[#111212] bg-[#111212] px-2.5 py-1.5 text-center font-mono text-[9px] font-medium uppercase leading-none tracking-wider text-white">
+            INDEX
+          </span>
           {dockItems.map(({ id, label, Icon }) => {
             const active = activeDock === id;
             return (
@@ -121,14 +261,14 @@ export default function AboutPage() {
                 key={id}
                 type="button"
                 onClick={() => jumpTo(id)}
-                className={`flex flex-col items-center justify-center rounded-xl px-2.5 py-2.5 transition-colors ${
+                className={`flex flex-col items-center justify-center border-b border-[#111212]/15 last:border-b-0 px-3 py-2.5 text-center font-mono transition-colors ${
                   active
-                    ? 'bg-[#111212] text-white'
-                    : 'text-[#767777] hover:bg-[#F1F2F3] hover:text-[#111212]'
+                    ? 'bg-[#36C5F0] text-[#111212]'
+                    : 'bg-white text-[#454747] hover:bg-[#F1F2F3] hover:text-[#111212]'
                 }`}
               >
-                <Icon size={18} weight="fill" />
-                <span className="mt-1 font-mono text-[10px] font-medium uppercase">
+                <Icon size={16} weight="fill" />
+                <span className="mt-1 text-[9.5px] font-medium uppercase leading-none tracking-tight">
                   {label}
                 </span>
               </button>
@@ -136,9 +276,20 @@ export default function AboutPage() {
           })}
         </aside>
 
-        <div className="mx-auto max-w-[920px] px-4 md:px-8 space-y-24">
-          {/* 1. MAIN BIO FRAME (Amber Figma Frame) */}
-          <section id="section-bio" className="about-reveal pt-6">
+        <div className="mx-auto max-w-[980px] px-4 md:px-8 space-y-16 sm:space-y-20">
+          {/* STARTING HERO HEADING ("ABOUT ME" — no red dot) */}
+          <header className="flex flex-col items-center text-center pt-2">
+            <span className="about-hero-note font-hand text-[32px] md:text-[38px] leading-none text-[#111212]">
+              who I am!
+            </span>
+            <HandUnderline className="about-hero-underline mt-1 mb-4 w-32 h-3 text-[#111212]" />
+            <h1 className="about-hero-title font-display whitespace-nowrap text-[clamp(2.85rem,9vw,7.4rem)] font-normal uppercase leading-[0.88] tracking-[0.04em] text-[#111212]">
+              ABOUT ME
+            </h1>
+          </header>
+
+          {/* 1. MAIN BIO FRAME (Image removed from first text · Grammatically clean · Landing Page RONNIE.JPG card) */}
+          <section id="section-bio" className="about-section-animate scroll-mt-24">
             <SelectionBox
               color="#ECB22E"
               strokeWidth={1.5}
@@ -148,23 +299,17 @@ export default function AboutPage() {
               tag="MAIN BIO"
               tagBg="#ECB22E"
               tagText="#111212"
-              className="bg-white/90 p-6 sm:p-10 md:p-12"
+              className="bg-white/95 p-6 sm:p-10 md:p-12"
             >
-              <h1 className="font-editorial text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.22] tracking-[-0.03em] text-[#111212]">
-                I&apos;m Ronnie{' '}
-                <img
-                  src={IMAGES.heroPortrait}
-                  alt="Ronnie"
-                  className="inline-block h-10 w-10 md:h-11 md:w-11 rounded-sm object-cover align-middle mx-1 border border-[#111212]/15"
-                />{' '}
-                a UI/UX designer in Kerala who gets excited{' '}
-                <AmberCloverIcon className="inline-block h-8 w-8 align-middle mx-1" />{' '}
+              <h2 className="font-editorial text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.22] tracking-[-0.03em] text-[#111212]">
+                I&apos;m Ronnie, a UI/UX designer in Kerala who gets excited{' '}
+                <AmberCloverIcon className="about-clover-spin inline-block h-8 w-8 align-middle mx-1" />{' '}
                 about making complicated things simple{' '}
-                <MagentaHourglassIcon className="inline-block h-8 w-8 align-middle mx-1" />
+                <MagentaHourglassIcon className="about-hourglass-rock inline-block h-8 w-8 align-middle mx-1" />
                 .
-              </h1>
+              </h2>
 
-              <div className="mt-6 space-y-4 font-editorial text-[16px] md:text-[17px] leading-[1.55] text-[#454747] max-w-[700px]">
+              <div className="mt-6 space-y-4 font-editorial text-[16px] md:text-[17px] leading-[1.55] text-[#454747] max-w-[720px]">
                 <p>
                   I spend my time auditing usability bottlenecks, redesigning
                   educational platforms, and building community-driven design
@@ -178,167 +323,381 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              {/* Sticky Notes + Tilted Polaroid inside Main Bio Frame */}
-              <div className="relative mt-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              {/* Sticky Notes + Landing-Page About Section Profile Container */}
+              <div className="relative mt-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                 <div className="md:col-span-7 space-y-5">
-                  <div className="bg-[#F5DDA1] p-5 font-editorial text-[15px] leading-[1.5] text-[#111212] sticky-note-shadow">
+                  <div className="border-2 border-[#111212] bg-[#F5DDA1] p-5 font-editorial text-[15px] leading-[1.5] text-[#111212] shadow-[4px_4px_0_0_#111212] transition-transform duration-300 hover:-translate-y-0.5">
                     Currently, I lead the UI/UX Interest Group at µLearn GEC
-                    Palakkad, mentoring aspiring designers, conducting design
-                    sessions, and collaborating with tech teams.
+                    Palakkad—mentoring aspiring designers, hosting design
+                    sessions, and collaborating with engineering teams.
                   </div>
 
-                  <div className="-rotate-2 bg-[#F5DDA1] p-5 font-editorial text-[15px] leading-[1.5] text-[#111212] sticky-note-shadow">
+                  <div className="-rotate-1 border-2 border-[#111212] bg-[#F5DDA1] p-5 font-editorial text-[15px] leading-[1.5] text-[#111212] shadow-[4px_4px_0_0_#111212] transition-transform duration-300 hover:rotate-0">
                     Previously, I designed 40+ event creatives at TinkerHub
                     and audited Desh Keyboard as a freelance UX Designer.
                   </div>
                 </div>
 
-                <div className="md:col-span-5 flex flex-col items-center justify-center relative">
-                  <CursorTag
-                    label="RONNIE"
-                    bg="#ECB22E"
-                    text="#111212"
-                    rotate="-4deg"
-                    pointerSide="left"
-                    className="mb-3"
-                  />
-                  <PolaroidCard
-                    src={IMAGES.heroPortrait}
-                    caption="it's me"
-                    rotate="6deg"
-                  />
+                <div className="md:col-span-5 flex items-center justify-center">
+                  <div
+                    onClick={(e) => pulseTarget(e.currentTarget)}
+                    className="cursor-pointer"
+                  >
+                    <SelectionBox
+                      color="#36C5F0"
+                      strokeWidth={2}
+                      handleFill="#36C5F0"
+                      handleBorder="#111212"
+                      handleSize={11}
+                      tag="RONNIE.JPG"
+                      tagBg="#36C5F0"
+                      tagText="#111212"
+                      className="w-[186px] bg-white p-2 border-2 border-[#111212] shadow-[6px_6px_0_0_#111212] -rotate-[4deg] md:-rotate-[6deg] transition-transform duration-300 hover:rotate-0 hover:scale-[1.03] active:scale-[0.98]"
+                    >
+                      <div className="h-[196px] w-full overflow-hidden bg-[#F1F2F3] border border-[#111212]/15">
+                        <img
+                          src={IMAGES.heroPortrait}
+                          alt="Ronnie Rappai"
+                          loading="eager"
+                          decoding="sync"
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <div className="mt-2 flex items-center justify-between px-0.5 font-mono text-[10px] font-medium uppercase leading-none text-[#111212]">
+                        <span>SINCE</span>
+                        <span>2003</span>
+                      </div>
+                    </SelectionBox>
+                  </div>
                 </div>
               </div>
             </SelectionBox>
           </section>
 
-          {/* 2. EXPERIENCE & CERTIFICATIONS FRAME (Cyan Figma Frame) */}
-          <section id="section-story" className="about-reveal">
+          {/* 2. EDUCATION (Clean Portfolio Cards · No Small Tag Rectangles · 4th Year + Ruri CTA) */}
+          <section id="section-education" className="about-section-animate scroll-mt-24">
             <SelectionBox
               color="#36C5F0"
               strokeWidth={1.5}
               handleFill="#FFFFFF"
               handleBorder="#36C5F0"
               handleSize={10}
-              tag="EXPERIENCE & LEARNING"
+              tag="EDUCATION"
               tagBg="#36C5F0"
               tagText="#111212"
-              className="bg-white/90 p-6 sm:p-10 md:p-12"
+              className="bg-white/95 p-6 sm:p-10 md:p-12"
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 grid-flow-dense gap-5">
-                {ABOUT_EXPERIENCE.map((item, idx) => (
-                  <div
-                    key={item.org}
-                    className={`p-6 border border-[#111212]/10 sticky-note-shadow ${
-                      idx === 0 ? 'bg-[#A1DFC5]' : 'bg-[#A4E5F8]'
-                    }`}
-                  >
-                    <p className="font-mono text-[11px] font-medium uppercase text-[#111212]/70">
-                      {item.role}
-                    </p>
-                    <h2 className="mt-1.5 font-editorial text-[22px] font-semibold tracking-[-0.02em] text-[#111212]">
-                      {item.org}
-                    </h2>
-                    <p className="mt-3 font-editorial text-[14px] leading-[1.55] text-[#111212]/85">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
+              <SectionTitle
+                label="academic foundation"
+                title="EDUCATION"
+                rightSlot={
+                  <RuriPrimaryButton
+                    href={LINKS.resume}
+                    download
+                    label="DOWNLOAD RESUME"
+                    className="w-full sm:w-auto"
+                  />
+                }
+              />
 
-                {ABOUT_CERTIFICATIONS.map((cert, idx) => (
-                  <div
-                    key={cert.title}
-                    className={`p-6 border border-[#111212]/10 sticky-note-shadow ${
-                      idx === 0 ? 'bg-[#F5DDA1]' : 'bg-[#FABED1]'
-                    }`}
-                  >
-                    <p className="font-mono text-[11px] font-medium uppercase text-[#111212]/70">
-                      {cert.issuer}
-                    </p>
-                    <h3 className="mt-1.5 font-editorial text-[19px] font-semibold leading-snug tracking-[-0.02em] text-[#111212]">
-                      {cert.title}
+              {ABOUT_EDUCATION.map((edu) => (
+                <div
+                  key={edu.school}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+                >
+                  <div className="lg:col-span-5 flex flex-col justify-center border-2 border-[#111212] bg-[#A4E5F8] p-6 sm:p-8 shadow-[4px_4px_0_0_#111212]">
+                    <h3 className="font-editorial text-[26px] sm:text-[28px] font-semibold leading-tight text-[#111212]">
+                      {edu.school}
                     </h3>
-                    <p className="mt-2.5 font-editorial text-[14px] leading-[1.5] text-[#111212]/85">
-                      {cert.description}
+                    <p className="mt-2 font-mono text-[12.5px] font-medium uppercase tracking-tight text-[#111212]/85">
+                      {edu.degree}
                     </p>
                   </div>
-                ))}
 
-                {RESUME_ACHIEVEMENTS.map((ach) => (
-                  <div
-                    key={ach.title}
-                    className="p-6 border border-[#111212]/10 sticky-note-shadow"
-                    style={{ backgroundColor: ach.bg }}
-                  >
-                    <p className="font-mono text-[11px] font-medium uppercase text-[#111212]/70">
-                      {ach.meta}
-                    </p>
-                    <h3 className="mt-1.5 font-editorial text-[19px] font-semibold leading-snug tracking-[-0.02em] text-[#111212]">
-                      {ach.title}
-                    </h3>
-                    <p className="mt-2.5 font-editorial text-[14px] leading-[1.5] text-[#111212]/85">
-                      {ach.description}
+                  <div className="lg:col-span-7 flex flex-col justify-center border-2 border-[#111212] bg-[#F1F2F3]/80 p-6 sm:p-8">
+                    <p className="font-editorial text-[16px] sm:text-[17px] leading-[1.6] text-[#111212]">
+                      {edu.description}
                     </p>
                   </div>
-                ))}
+                </div>
+              ))}
+            </SelectionBox>
+          </section>
+
+          {/* 3. EXPERIENCE (Glitch-Free Hover + No Redundant Top Nav + Landing Page Roles + Whitespace Community) */}
+          <section id="section-experience" className="about-section-animate scroll-mt-24">
+            <SelectionBox
+              color="#2FBC81"
+              strokeWidth={1.5}
+              handleFill="#FFFFFF"
+              handleBorder="#2FBC81"
+              handleSize={10}
+              tag={`EXPERIENCE · ${ABOUT_EXPERIENCE.length} ROLES`}
+              tagBg="#A1DFC5"
+              tagText="#111212"
+              className="bg-white/95 p-5 sm:p-8 md:p-10"
+            >
+              <SectionTitle label="where I've designed!" title="EXPERIENCE" />
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 grid-flow-dense gap-5 items-stretch">
+                {/* Left Role Stack (Glitch-Free Desktop Hover · Mobile Click Drawer Directly Below Company) */}
+                <div className="lg:col-span-5 flex flex-col gap-3">
+                  {ABOUT_EXPERIENCE.map((item, idx) => {
+                    const isActiveDesktop = item.id === activeExp.id;
+                    const isOpenMobile = mobileOpenExpId === item.id;
+
+                    return (
+                      <div
+                        key={item.id}
+                        onMouseEnter={() => {
+                          if (
+                            window.innerWidth >= 1024 &&
+                            window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+                            activeExpId !== item.id
+                          ) {
+                            setActiveExpId(item.id);
+                          }
+                        }}
+                        className="flex flex-col"
+                      >
+                        <button
+                          type="button"
+                          aria-expanded={isOpenMobile}
+                          onClick={() => {
+                            setActiveExpId(item.id);
+                            setMobileOpenExpId((prev) => (prev === item.id ? null : item.id));
+                          }}
+                          style={{ backgroundColor: item.bg }}
+                          className={`text-left p-4 border-2 transition-colors duration-200 active:scale-[0.99] ${
+                            isActiveDesktop || isOpenMobile
+                              ? 'border-[#111212] shadow-md'
+                              : 'border-transparent lg:opacity-80 lg:hover:opacity-100 lg:hover:border-[#111212]/40'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-medium uppercase text-[#111212]/75">
+                            <span>
+                              0{idx + 1} · {item.period}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                              <span>{item.location}</span>
+                              <CaretDown
+                                size={13}
+                                weight="bold"
+                                className={`lg:hidden transition-transform duration-200 ${
+                                  isOpenMobile ? 'rotate-180' : ''
+                                }`}
+                              />
+                            </span>
+                          </div>
+                          <h3 className="mt-1.5 font-editorial text-[18px] sm:text-[19px] font-semibold leading-tight text-[#111212]">
+                            {item.org}
+                          </h3>
+                          <p className="mt-0.5 font-editorial text-[13.5px] font-medium text-[#111212]/80">
+                            {item.role}
+                          </p>
+                        </button>
+
+                        {isOpenMobile && (
+                          <div className="lg:hidden border-x-2 border-b-2 border-[#111212] bg-[#F1F2F3] p-4 space-y-3">
+                            <span
+                              className="inline-flex items-center justify-center border border-[#111212] px-2.5 py-1.5 text-center font-mono text-[10px] font-medium uppercase leading-none text-[#111212]"
+                              style={{ backgroundColor: item.bg }}
+                            >
+                              {item.tag}
+                            </span>
+                            <ul className="space-y-2.5">
+                              {item.bullets.map((pt) => (
+                                <li
+                                  key={pt}
+                                  className="flex items-start gap-2.5 bg-white border border-[#E5E7EB] p-3 font-editorial text-[14px] leading-[1.45] text-[#111212]"
+                                >
+                                  <CheckCircle
+                                    size={16}
+                                    weight="fill"
+                                    className="shrink-0 mt-0.5 text-[#111212]"
+                                  />
+                                  <span>{pt}</span>
+                                </li>
+                              ))}
+                            </ul>
+                            <div className="flex flex-wrap gap-1.5 pt-1">
+                              {item.skills.map((skill) => (
+                                <span
+                                  key={skill}
+                                  className="inline-flex items-center justify-center bg-white border border-[#111212]/25 px-2.5 py-1.5 text-center font-mono text-[10px] uppercase leading-none text-[#111212]"
+                                >
+                                  {skill}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop Right Active Role Detail Stage — Fixed min-h prevents vertical height jumps during hover */}
+                <div
+                  ref={expStageRef}
+                  className="hidden lg:flex lg:col-span-7 lg:min-h-[480px] flex-col justify-between border-2 border-[#111212] bg-[#F1F2F3]/70 p-7"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span
+                        className="inline-flex items-center justify-center border border-[#111212] px-3 py-1.5 text-center font-mono text-[11px] font-medium uppercase leading-none text-[#111212]"
+                        style={{ backgroundColor: activeExp.bg }}
+                      >
+                        {activeExp.tag}
+                      </span>
+                      <span className="font-mono text-[11.5px] uppercase text-[#454747]">
+                        {activeExp.location} · {activeExp.period}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-5 font-editorial text-[clamp(1.5rem,2.6vw,2.15rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[#111212]">
+                      {activeExp.org}
+                    </h3>
+                    <p className="mt-1 font-editorial text-[16px] font-medium text-[#454747]">
+                      {activeExp.role}
+                    </p>
+
+                    <ul className="mt-5 space-y-2.5">
+                      {activeExp.bullets.map((pt) => (
+                        <li
+                          key={pt}
+                          className="flex items-start gap-2.5 border border-[#111212]/15 bg-white p-3.5 font-editorial text-[14.5px] leading-[1.48] text-[#111212]"
+                        >
+                          <CheckCircle
+                            size={17}
+                            weight="fill"
+                            className="shrink-0 mt-0.5 text-[#111212]"
+                          />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-[#111212]/15 flex flex-wrap gap-1.5">
+                    {activeExp.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center justify-center border border-[#111212]/25 bg-white px-2.5 py-1.5 text-center font-mono text-[10.5px] uppercase leading-none text-[#111212]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </SelectionBox>
           </section>
 
-          {/* 3. WORK PRINCIPLES FRAME (Magenta Pink Figma Frame) */}
-          <section id="section-work" className="about-reveal">
+          {/* 4. CERTIFICATIONS (Pastel Sticky Cards + Both-Axis Centered Badges) */}
+          <section id="section-certifications" className="about-section-animate scroll-mt-24">
             <SelectionBox
               color="#E01E5A"
               strokeWidth={1.5}
               handleFill="#FFFFFF"
               handleBorder="#E01E5A"
               handleSize={10}
-              tag="WHAT DRIVES MY WORK"
+              tag="CERTIFICATIONS"
               tagBg="#E01E5A"
               tagText="#FFFFFF"
-              className="bg-white/90 p-6 sm:p-10 md:p-12"
+              className="bg-white/95 p-6 sm:p-10 md:p-12"
             >
-              <div className="space-y-10">
-                {WORK_PRINCIPLES.map((item) => (
-                  <div
-                    key={item.title}
-                    className="grid grid-cols-1 md:grid-cols-12 items-center gap-6"
-                  >
-                    {item.side === 'right' && (
-                      <div className="hidden md:flex md:col-span-5 items-center justify-end gap-3 pr-2">
-                        <span className="font-hand text-[26px] -rotate-3 text-[#111212]">
-                          {item.note}
-                        </span>
-                        <svg viewBox="0 0 60 28" className="w-12 h-6 text-[#111212]" fill="none" aria-hidden="true">
-                          <path d="M4 16 C22 6, 40 6, 54 14" stroke="currentColor" strokeWidth="1.4" />
-                          <path d="M46 9 L55 14 L46 19" stroke="currentColor" strokeWidth="1.4" />
-                        </svg>
-                      </div>
-                    )}
+              <SectionTitle label="verified learning" title="CERTIFICATIONS" />
 
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {ABOUT_CERTIFICATIONS.map((cert) => (
+                  <article
+                    key={cert.id}
+                    className="about-cert-card flex flex-col justify-between border-2 border-[#111212] bg-white shadow-[5px_5px_0_0_#111212] transition-transform duration-300 hover:-translate-y-1"
+                  >
                     <div
-                      className="md:col-span-7 p-6 md:p-8"
-                      style={{ backgroundColor: item.bg }}
+                      className="border-b-2 border-[#111212] p-5"
+                      style={{ backgroundColor: cert.bg }}
                     >
-                      <h3 className="font-editorial text-[26px] md:text-[34px] font-medium leading-[1.12] tracking-[-0.03em] text-[#111212]">
-                        {item.title}
+                      <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] font-medium uppercase text-[#111212]/80">
+                        <span>{cert.num} · CREDENTIAL</span>
+                        <span className="inline-flex items-center justify-center border border-[#111212] bg-white px-2.5 py-1 text-center text-[10px] leading-none text-[#111212]">
+                          {cert.issuer}
+                        </span>
+                      </div>
+                      <h3 className="mt-3 font-editorial text-[18px] sm:text-[19px] font-semibold leading-snug text-[#111212]">
+                        {cert.title}
                       </h3>
-                      <p className="mt-3 font-editorial text-[15px] leading-[1.5] text-[#111212]/85">
-                        {item.body}
-                      </p>
                     </div>
 
-                    {item.side === 'left' && (
-                      <div className="hidden md:flex md:col-span-5 items-center gap-3 pl-2">
-                        <svg viewBox="0 0 60 28" className="w-12 h-6 text-[#111212]" fill="none" aria-hidden="true">
-                          <path d="M4 10 C18 20, 38 20, 54 14" stroke="currentColor" strokeWidth="1.4" />
-                          <path d="M46 9 L55 14 L46 20" stroke="currentColor" strokeWidth="1.4" />
-                        </svg>
-                        <span className="font-hand text-[26px] -rotate-6 text-[#111212]">
-                          {item.note}
+                    <div className="flex-1 flex flex-col justify-between p-5 sm:p-6">
+                      <p className="font-editorial text-[14.5px] sm:text-[15px] leading-[1.58] text-[#454747]">
+                        {cert.description}
+                      </p>
+
+                      <div className="mt-5 pt-4 border-t border-[#111212]/15">
+                        <a
+                          href={cert.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor-invert="true"
+                          className="group inline-flex items-center justify-center gap-1.5 border border-[#111212] bg-[#111212] px-3.5 py-2 text-center font-mono text-[11px] font-medium uppercase leading-none text-white transition-colors hover:bg-[#36C5F0] hover:text-[#111212]"
+                        >
+                          <span>VERIFY CERTIFICATE</span>
+                          <ArrowUpRight
+                            size={14}
+                            weight="bold"
+                            className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </SelectionBox>
+          </section>
+
+          {/* 5. TOOLS (Structured Tactile Cards + Both-Axis Centered Category Badges) */}
+          <section id="section-tools" className="about-section-animate scroll-mt-24">
+            <SelectionBox
+              color="#111212"
+              strokeWidth={1.5}
+              handleFill="#FFFFFF"
+              handleBorder="#111212"
+              handleSize={10}
+              tag="TOOLS"
+              tagBg="#111212"
+              tagText="#FFFFFF"
+              className="bg-white/95 p-6 sm:p-10 md:p-12"
+            >
+              <SectionTitle label="daily stack" title="TOOLS" />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {ABOUT_TOOLS.map((tool) => (
+                  <div
+                    key={tool.id}
+                    className="about-tool-card flex items-start gap-4 border-2 border-[#111212] bg-[#F1F2F3]/75 p-5 shadow-[4px_4px_0_0_#111212] transition-transform duration-300 hover:-translate-y-1 hover:bg-white"
+                  >
+                    <div
+                      className="flex h-14 w-14 shrink-0 items-center justify-center border-2 border-[#111212]"
+                      style={{ backgroundColor: tool.bg }}
+                    >
+                      <ToolBadgeIcon id={tool.id} />
+                    </div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-editorial text-[19px] font-semibold uppercase tracking-[0.02em] text-[#111212]">
+                          {tool.name}
+                        </h3>
+                        <span className="inline-flex items-center justify-center border border-[#111212]/25 bg-white px-2.5 py-1 text-center font-mono text-[10px] uppercase leading-none text-[#454747]">
+                          {tool.category}
                         </span>
                       </div>
-                    )}
+                      <p className="mt-1.5 font-editorial text-[14px] leading-[1.5] text-[#454747]">
+                        {tool.detail}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>

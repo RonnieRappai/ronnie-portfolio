@@ -20,6 +20,19 @@ import daily12 from '../assets/daily-ui/daily-12-enigma-about.jpg';
 import daily13 from '../assets/daily-ui/daily-13-enigma-hero.jpg';
 import daily14 from '../assets/daily-ui/daily-14-enigma-leaderboard.jpg';
 import daily15 from '../assets/daily-ui/daily-15-seedly-hero.jpg';
+import dkAuditExistingFlow from '../assets/desh-keyboard/audit-existing-flow.png';
+import dkAuditDualMic from '../assets/desh-keyboard/audit-dual-mic.png';
+import dkDec01Problem from '../assets/desh-keyboard/decision-01-problem.png';
+import dkDec01Solution from '../assets/desh-keyboard/decision-01-solution.png';
+import dkDec02Problem from '../assets/desh-keyboard/decision-02-problem.png';
+import dkDec02Solution from '../assets/desh-keyboard/decision-02-solution.png';
+import dkDec03Problem from '../assets/desh-keyboard/decision-03-problem.png';
+import dkDec03Solution from '../assets/desh-keyboard/decision-03-solution.png';
+import dkDec04Problem from '../assets/desh-keyboard/decision-04-problem.png';
+import dkDec04Solution from '../assets/desh-keyboard/decision-04-solution.png';
+import dkDesignEntry from '../assets/desh-keyboard/design-01-entry.png';
+import dkDesignGuided from '../assets/desh-keyboard/design-02-guided-typing.png';
+import dkDesignRepeat from '../assets/desh-keyboard/design-03-practice-repeat.png';
 
 export const LINKS = {
   resume: 'https://framerusercontent.com/assets/hSCTZOqrIFFY2JB7zOwmnoOPXw.pdf',
@@ -441,243 +454,506 @@ export const RESUME_ACHIEVEMENTS = [
   },
 ];
 
+export const ABOUT_EDUCATION = [
+  {
+    school: 'GEC PALAKKAD',
+    degree: 'B.Tech in Computer Science (4th Year)',
+    description:
+      "I am currently in the 4th year of my B.Tech in Computer Science at GEC Palakkad with a strong focus on product and UI/UX design. I'm passionate about crafting clean, user-friendly interfaces that balance functionality with visual clarity, driven by curiosity, attention to detail, and thoughtful problem-solving.",
+  },
+];
+
 export const ABOUT_EXPERIENCE = [
+  ...RESUME_EXPERIENCES,
   {
-    org: 'DESH KEYBOARD',
-    role: 'UX Designer (Freelance) · Remote / Jun 2026 - Aug 2026',
-    description:
-      'Conducted UX audits to identify usability issues, performed competitive analysis to pinpoint gaps, and suggested UX improvements to simplify app usage and retention.',
-  },
-  {
-    org: 'TINKERHUB',
-    role: 'Media Team Design Intern · Remote / Jul 2025 - Jan 2026',
-    description:
-      'Designed 40+ event creatives and digital assets, maintaining visual consistency across digital campaigns while delivering rapid design iterations under tight deadlines.',
-  },
-  {
-    org: 'MULEARN',
-    role: 'UI/UX IG Lead · GEC Palakkad / Jan 2025 - Present',
-    description:
-      'Leading the UI/UX Interest Group, mentoring aspiring designers, conducting design sessions, facilitating peer reviews, and collaborating with tech teams on product initiatives.',
+    id: 'whitespace',
+    org: 'WHITESPACE COMMUNITY',
+    role: 'Designer',
+    location: 'GEC Palakkad',
+    period: 'Campus Collective',
+    tag: 'STUDENT DESIGN COLLECTIVE',
+    bg: '#FABED1',
+    accent: '#E01E5A',
+    bullets: [
+      'Contributed as a designer in GEC Palakkad’s student-led community focused on UI/UX, graphic design, and creative problem-solving.',
+      'Participated in workshops, design jams, and collaborative projects to strengthen practical craft across batches.',
+      'Fostered portfolio building, peer critique, and interdisciplinary teamwork between student designers and engineers.',
+    ],
+    skills: ['UI/UX Workshops', 'Design Jams', 'Collaborative Design'],
   },
 ];
 
 export const ABOUT_CERTIFICATIONS = [
   {
-    title: 'DESIGNING USER INTERFACES AND EXPERIENCES (UI/UX)',
-    issuer: 'IBM (Coursera)',
+    id: 'ibm-web',
+    num: '01',
+    title: 'INTRODUCTION TO HTML, CSS, & JAVASCRIPT BY IBM',
+    issuer: 'IBM · Coursera',
+    bg: '#F5DDA1',
+    url: 'https://www.coursera.org/account/accomplishments/verify/NDY18B9GZJHS?utm_source%3Dandroid%26utm_medium%3Dcertificate%26utm_content%3Dcert_image%26utm_campaign%3Dsharing_cta%26utm_product%3Dcourse',
     description:
-      'Focuses on UI/UX design principles, usability, accessibility, and interactive prototyping.',
+      '"Introduction to HTML, CSS, and JavaScript" by IBM on Coursera covers the core fundamentals of web development—building semantic pages with HTML, styling layouts with CSS, and adding interactivity with JavaScript through hands-on projects.',
   },
   {
-    title: 'HONORS CERTIFICATION IN UI/UX',
-    issuer: 'IBM',
+    id: 'ibm-uiux',
+    num: '02',
+    title: 'DESIGNING USER INTERFACES AND EXPERIENCES (HONORS)',
+    issuer: 'IBM · Coursera',
+    bg: '#A4E5F8',
+    url: 'https://www.coursera.org/account/accomplishments/verify/VQ887NZ58NQQ?utm_source%3Dandroid%26utm_medium%3Dcertificate%26utm_content%3Dcert_image%26utm_campaign%3Dsharing_cta%26utm_product%3Dcourse',
     description:
-      'Earned honors distinction applying user-centered workflows, heuristic evaluation, and design systems.',
+      '"Designing User Interfaces and Experiences (Honors)" on Coursera focuses on foundational UI/UX principles—teaching how to craft user-friendly interfaces and elevate user experiences through usability, accessibility, visual hierarchy, and practical assignments.',
+  },
+];
+
+export const ABOUT_TOOLS = [
+  {
+    id: 'figma',
+    name: 'FIGMA',
+    category: 'Design',
+    detail: 'UI systems, wireframes, variables & interactive prototypes',
+    bg: '#FABED1',
+  },
+  {
+    id: 'framer',
+    name: 'FRAMER',
+    category: 'No-code',
+    detail: 'Responsive layouts, motion studies & web publishing',
+    bg: '#A4E5F8',
   },
 ];
 
 export const DESH_KEYBOARD_DATA = {
   overview: {
-    type: 'Freelance project',
+    type: 'Freelance UX Audit',
     role: 'UX/UI Designer',
-    focus: 'UX Audit, Feature Discoverability, Onboarding, Accessibility',
-    platform: 'Mobile application',
+    focus: 'Discoverability, Onboarding & Audio UX',
+    platform: 'Mobile Application (Android)',
+  },
+  auditImages: {
+    existingFlow: dkAuditExistingFlow,
+    dualMic: dkAuditDualMic,
+    initialDesign: dkDec02Problem,
+    audioFix: dkDec02Solution,
+  },
+  problem: {
+    heading: "Great features mean little when users can't find them.",
+    points: [
+      'Desh Keyboard provides valuable capabilities including Malayalam typing, Voice Typing, and quick Language Switching.',
+      'However, important features are not immediately discoverable when a user opens the app for the first time.',
+      'First-time users—especially older adults—tap multiple icons and long-press keys trying to figure out what options exist.',
+      'Instead of typing confidently, users spend their effort exploring and guessing the interface.',
+    ],
+    hmw: 'How might we make Desh Keyboard easier to understand and navigate, particularly for first-time and older users, without slowing down experienced users?',
   },
   observations: [
     {
-      group: '20–40 age group',
+      group: '20–40 years',
+      status: 'Relatively comfortable',
+      bg: '#A4E5F8',
       points: [
-        'Generally responded well to the available features.',
+        'Responded well to most core keyboard features.',
         'Some users still missed the Voice Typing feature.',
       ],
+      friction: 'Even confident smartphone users overlooked Voice Typing amid competing icons.',
     },
     {
-      group: '40–50 age group',
+      group: '40–50 years',
+      status: 'Needed guidance',
+      bg: '#F5DDA1',
       points: [
-        'Found it difficult to locate certain keyboard features.',
-        'Often needed trial and error or guidance before using them correctly.',
+        'Found it difficult to locate specific features inside the keyboard.',
+        'Eventually used them properly only after trial and error or verbal guidance.',
       ],
+      friction: 'Success depended on guessing or someone sitting beside them explaining.',
     },
     {
-      group: 'Above 50 age group',
+      group: 'Above 50 years',
+      status: 'Needed assistance',
+      bg: '#FABED1',
       points: [
-        'Struggled to identify features within the keyboard.',
-        'Frequently needed assistance to understand what to select and how to proceed.',
+        'Struggled to discover features across both setup and the keyboard toolbar.',
+        'Required direct assistance to complete most tasks, even from Play Store setup onward.',
       ],
+      friction: 'Could not identify which icon to press or tell apart duplicate mic buttons.',
     },
   ],
-  findings: [
+  auditCategories: [
     {
-      num: '01.',
-      title: 'Poor feature discoverability',
-      body: 'Important features were not immediately noticeable to users.',
+      category: 'Discoverability',
+      summary: 'Important features like Voice Typing are difficult to locate.',
+      bg: '#A4E5F8',
     },
     {
-      num: '02.',
-      title: 'Unclear feature selection',
-      body: 'Users were unsure which option to choose and how to proceed.',
+      category: 'Navigation',
+      summary: 'Users struggle to identify which icons perform which actions.',
+      bg: '#F5DDA1',
     },
     {
-      num: '03.',
-      title: 'Missing first-time guidance',
-      body: 'The existing experience did not sufficiently guide users who were unfamiliar with the keyboard.',
+      category: 'First-time experience',
+      summary: 'No structured onboarding to introduce the keyboard’s features.',
+      bg: '#A1DFC5',
     },
     {
-      num: '04.',
-      title: 'Different levels of user confidence',
-      body: 'Some users could configure the keyboard independently, while others needed assistance.',
+      category: 'Accessibility',
+      summary: 'Text-based instructions alone are insufficient for older and non-reading users.',
+      bg: '#FABED1',
     },
   ],
-  priorities: {
-    p1: [
-      {
-        no: '01',
-        decision: 'Investigate discoverability before adding features',
-        reason: 'Existing features were being overlooked.',
-      },
-      {
-        no: '02',
-        decision: 'Make onboarding optional',
-        reason: 'Users have different levels of familiarity.',
-      },
-      {
-        no: '03',
-        decision: 'Introduce audio-assisted guidance',
-        reason: 'Written instructions alone were not effective for some users.',
-      },
-      {
-        no: '04',
-        decision: 'Make feature selection easier to understand',
-        reason: 'Users struggled to identify which option to choose.',
-      },
-    ],
-    p2: [
-      {
-        no: '05',
-        decision: 'Use Malayalam as the primary onboarding language',
-        reason: 'Makes instructions familiar to the intended audience.',
-      },
-      {
-        no: '06',
-        decision: 'Break onboarding into focused learning steps',
-        reason: 'Helps users understand individual features.',
-      },
-      {
-        no: '07',
-        decision: 'Explore repeatable audio guidance',
-        reason: 'Gives users the opportunity to listen again when needed.',
-      },
-    ],
-    p3: [
-      {
-        no: '08',
-        decision: 'Use clear, action-oriented button labels',
-        reason: 'Helps users understand the purpose of each action.',
-      },
-    ],
-  },
-  stories: [
+  expandedProblems: [
+    'Voice typing is not easily discoverable.',
+    'Multiple microphone icons create uncertainty about which one to select.',
+    'Language switching (abc → മലയാളം / English) is not immediately understood.',
+    'First-time users have no guided introduction to keyboard features.',
+    'Users depend on trial and error to discover functionality.',
+    'Older users require assistance to complete basic setup tasks.',
+    'Text-based instructions are easily overlooked before tapping actions.',
+    'An onboarding experience forced on everyone could unnecessarily slow down experienced users.',
+  ],
+  mentalModelAudit: [
+    {
+      step: '01 · WhatsApp Mic Icon',
+      interfaceShows: 'Two microphone icons sit in the same view—green chat voice-note mic above, dark grey keyboard mic below.',
+      userThinks: 'Users cannot tell which mic types words into text and which sends a voice note.',
+      userDoes: 'Hesitates, asks for help, or avoids Voice Typing completely.',
+    },
+    {
+      step: '02 · Feature Selection Menu',
+      interfaceShows: 'Screen after "Step 2: Select Keyboard" displays compact preview cards (abc → മലയാളം, English, കൈയ്യക്ഷരം, Voice typing) at once.',
+      userThinks: 'Unfamiliar visual previews do not explain what happens after selecting one.',
+      userDoes: 'Several older adults stop responding and ask someone nearby what to tap next.',
+    },
+    {
+      step: '03 · Text-Only Onboarding Prompt',
+      interfaceShows: 'Written Malayalam paragraph above two primary action buttons.',
+      userThinks: 'Buttons appear to be the immediate next step; the paragraph looks optional.',
+      userDoes: 'Skips reading the explanation and taps straight onto the action buttons.',
+    },
+  ],
+  priorities: [
+    {
+      problem: 'No first-time onboarding',
+      priority: 'HIGH',
+      tierBg: '#FABED1',
+      reason: 'Affects understanding of the product from the very beginning.',
+    },
+    {
+      problem: 'Difficulty identifying microphone icons',
+      priority: 'HIGH',
+      tierBg: '#FABED1',
+      reason: 'Creates uncertainty when trying to access Voice Typing.',
+    },
+    {
+      problem: 'Features are difficult to discover',
+      priority: 'HIGH',
+      tierBg: '#FABED1',
+      reason: 'Prevents users from accessing existing core functionality.',
+    },
+    {
+      problem: 'Instructions are overlooked',
+      priority: 'MEDIUM',
+      tierBg: '#F5DDA1',
+      reason: 'Users skip written guidance and tap straight to buttons.',
+    },
+    {
+      problem: 'Language switching is unclear',
+      priority: 'MEDIUM',
+      tierBg: '#F5DDA1',
+      reason: 'Adds friction when switching between English and Malayalam.',
+    },
+    {
+      problem: 'Experienced users need faster access',
+      priority: 'MEDIUM',
+      tierBg: '#F5DDA1',
+      reason: 'Unnecessary mandatory guidance interrupts confident users.',
+    },
+  ],
+  decisionStories: [
     {
       no: 'DECISION 01',
-      title: 'Investigate discoverability before adding features',
-      priority: 'P1 · Strategic',
+      priority: 'HIGH PRIORITY',
+      badgeBg: '#FABED1',
+      title: 'Make onboarding optional instead of mandatory',
       problem:
-        'The keyboard already offered useful features, but users struggled to locate them. Voice Typing was one example of a feature that frequently went unnoticed.',
-      alternatives: [
-        'Add more visible features.',
-        'Redesign the entire keyboard.',
-        'Understand why users were overlooking the existing features first.',
+        'First-time and older users struggled to discover keyboard features, while experienced users were already comfortable configuring and typing with the app.',
+      evidence:
+        'Observations across age groups (20–40 vs 40–50 and 50+) showed that not everyone needed the same level of guidance.',
+      options: [
+        'Option A: Introduce a mandatory onboarding flow for every user.',
+        'Option B: Keep the existing experience with no onboarding.',
+        'Option C: Offer two clear choices between guided learning and direct access.',
       ],
       decision:
-        'I started with a UX audit and observations across different age groups to identify the actual discoverability issues.',
-      outcome:
-        'This shifted the focus from adding functionality to making existing functionality easier to find.',
+        'Introduce two clear entry actions on the welcome screen: “സഹായം വേണം” (Need Help -> guided learning) and “ഇപ്പോൾ വേണ്ട” (Not Now -> direct access).',
+      why: 'A mandatory tutorial slows down confident users. Making onboarding optional supports beginners without adding friction for experienced users.',
+      tradeOff:
+        'Requires users to recognise which path fits them, making clear button hierarchy and familiar Malayalam labels critical.',
+      validation:
+        'Verified in family walkthroughs that users can immediately separate help-seeking vs skipping once paired with spoken context.',
+      problemImage: dkDec01Problem,
+      problemTag: 'PROBLEM · UNGUIDED FEATURE GRID',
+      problemCaption: 'Existing app dropped everyone directly into crowded layout previews with zero onboarding path.',
+      solutionImage: dkDec01Solution,
+      solutionTag: 'SOLUTION · 2 OPTIONAL ACTION PATHS',
+      solutionCaption: 'Two clear buttons let beginners choose guided help (സഹായം വേണം) while confident users skip (ഇപ്പോൾ വേണ്ട).',
     },
     {
       no: 'DECISION 02',
-      title: 'Make onboarding optional',
-      priority: 'P1 · Strategic',
+      priority: 'HIGH PRIORITY',
+      badgeBg: '#FABED1',
+      title: 'Introduce audio assistance throughout onboarding',
       problem:
-        'Not every user needs guidance. Experienced users may prefer to start using the keyboard immediately.',
-      alternatives: [
-        'Show onboarding to every user.',
-        'Remove onboarding entirely.',
-        'Let users decide whether they need assistance.',
+        'Older participants were not spending time reading written onboarding instructions before interacting with controls.',
+      evidence:
+        'During initial testing with family members (mother and father), they skipped the text paragraph and tapped buttons immediately.',
+      options: [
+        'Option A: Add longer or bolder instructional copy.',
+        'Option B: Rely solely on static illustrations.',
+        'Option C: Add spoken audio guidance alongside concise written instructions.',
       ],
       decision:
-        'I introduced two paths: സഹായം വേണം (Need Help) and ഇപ്പോൾ വേണ്ട (Not Now).',
-      outcome:
-        'Users could choose whether to enter the learning experience or proceed without it.',
+        'Place a persistent speaker control on the entry screen and on every guided learning step to narrate what to do next.',
+      why: 'Audio delivers instructions effortlessly in the background without demanding reading effort from older users.',
+      tradeOff:
+        'Users must notice and recognise the speaker button; placing it consistently in the top-right header of every step keeps it predictable.',
+      validation:
+        'On retest after adding audio prompts, parents followed instructions and completed steps independently without asking for verbal translation.',
+      problemImage: dkDec02Problem,
+      problemTag: 'PROBLEM · TEXT SKIPPED BY PARENTS',
+      problemCaption: 'Initial screen relied solely on written paragraphs that parents bypassed and tapped buttons directly.',
+      solutionImage: dkDec02Solution,
+      solutionTag: 'SOLUTION · AUDIO SPEAKER ON EACH PAGE',
+      solutionCaption: 'Highlighting audio assistance on every screen enabled parents to listen and proceed independently.',
     },
     {
       no: 'DECISION 03',
-      title: 'Introduce audio-assisted guidance',
-      priority: 'P1 · Strategic',
+      priority: 'MEDIUM PRIORITY',
+      badgeBg: '#F5DDA1',
+      title: 'Make voice typing easier to recognise in context',
       problem:
-        'The initial onboarding relied on written instructions. During testing, my parents skipped the content and directly tapped the buttons.',
-      alternatives: [
-        'Keep the written instructions.',
-        'Reduce the amount of text.',
-        'Introduce audio assistance alongside written instructions.',
+        'Users in WhatsApp and messaging apps saw two different microphone icons (app voice note vs keyboard voice typing) and did not know which to press.',
+      evidence:
+        'Initial audit screenshots highlighted uncertainty around the green WhatsApp mic versus the dark keyboard voice-typing mic.',
+      options: [
+        'Option A: Leave both icons unexplained.',
+        'Option B: Describe the keyboard mic inside a static help FAQ.',
+        'Option C: Demonstrate keyboard features in an interactive step-by-step guided flow.',
       ],
       decision:
-        'I introduced audio assistance on the early onboarding screens.',
-      outcome:
-        'During retesting, my parents were able to understand the instructions and act accordingly.',
+        'Fold feature discovery into an interactive guided practice journey inside the real keyboard context instead of abstract descriptions.',
+      why: 'Demonstrating features directly on the live keyboard builds muscle memory for where icons sit and how they behave.',
+      tradeOff:
+        'Users who choose “ഇപ്പോൾ വേണ്ട” (Skip) still rely on standard keyboard cues—an acknowledged limitation for future in-keyboard tooltips.',
+      validation:
+        'Guided step-by-step demonstration clarified how interactive keyboard suggestions and confirmation states work in sequence.',
+      problemImage: dkDec03Problem,
+      problemTag: 'PROBLEM · DUAL MICROPHONE CONFLICT',
+      problemCaption: 'WhatsApp voice-note mic vs keyboard Voice Typing mic sit side by side without explanation.',
+      solutionImage: dkDec03Solution,
+      solutionTag: 'SOLUTION · STEP-BY-STEP LIVE PRACTICE',
+      solutionCaption: 'Guided step walks through active keyboard controls in context rather than leaving users to guess icons.',
     },
     {
       no: 'DECISION 04',
-      title: 'Make feature selection easier to understand',
-      priority: 'P1 · Strategic',
+      priority: 'MEDIUM PRIORITY',
+      badgeBg: '#F5DDA1',
+      title: 'Use Malayalam as the primary instructional language',
       problem:
-        'Users were unsure which keyboard option to select and how to use the available features.',
+        'Onboarding prompts only reduce confusion when users can understand them comfortably at first glance or listen.',
+      evidence:
+        'Desh Keyboard’s primary audience for Manglish typing consists of Malayalam-speaking users across Kerala.',
+      options: [
+        'Option A: English-only UI labels and instructions.',
+        'Option B: Malayalam written copy only.',
+        'Option C: Native Malayalam UI copy paired with Malayalam audio guidance.',
+      ],
       decision:
-        'I focused the onboarding experience on helping users understand the keyboard and its available features.',
-      outcome:
-        'The revised experience aimed to reduce confusion during first-time setup.',
+        'Author the entry screen, action buttons (“സഹായം വേണം” / “ഇപ്പോൾ വേണ്ട”), step prompts, and confirmation loop in everyday Malayalam with audio support.',
+      why: 'Removes English comprehension barriers so age 40+ and 50+ users immediately understand the choice in their own language.',
+      tradeOff:
+        'Requires carefully concise Malayalam phrasing so buttons never feel intimidating or text-heavy.',
+      validation:
+        'Family testing confirmed Malayalam buttons communicated intent clearly once spoken audio guided attention.',
+      problemImage: dkDec04Problem,
+      problemTag: 'PROBLEM · ENGLISH-HEAVY SETUP LABELS',
+      problemCaption: 'Existing setup controls (“Step 2”, “Select Keyboard”) added language friction for older Malayalam users.',
+      solutionImage: dkDec04Solution,
+      solutionTag: 'SOLUTION · NATIVE MALAYALAM + AUDIO',
+      solutionCaption: 'Framing primary actions in natural Malayalam tailored specifically for Kerala users.',
+    },
+  ],
+  designStages: [
+    {
+      stage: '01 · ENTRY SCREEN',
+      tag: 'ENTRY_ANNOTATED.PNG',
+      image: dkDesignEntry,
+      title: 'Optional Choice + Audio Cue',
+      represents: 'Decisions 01, 02 & 04',
+      summary:
+        'Opens with മംഗ്ലീഷ് കീബോർഡ് branding, an audio speaker prompt, concise Malayalam question (“കീബോർഡ് ഉപയോഗിക്കാൻ സഹായം ആവശ്യമുണ്ടോ?”), and two distinct actions: സഹായം വേണം (Need Help) or ഇപ്പോൾ വേണ്ട (Not Now).',
+      annotations: [
+        'Malayalam prompt avoids English friction (Decision 04)',
+        'Speaker control delivers audio guidance immediately (Decision 02)',
+        'Two-path CTA separates learners from confident users (Decision 01)',
+      ],
     },
     {
-      no: 'DECISION 05',
-      title: 'Use Malayalam as the primary onboarding language',
-      priority: 'P2 · Supporting',
-      problem: 'Instructions are only useful when users can understand them comfortably.',
-      decision:
-        "I used Malayalam as the primary language for onboarding, considering the application's intended audience.",
-      outcome:
-        'The guidance was presented in a language familiar to the primary users.',
+      stage: '02 · GUIDED LEARNING',
+      tag: 'GUIDED_TYPING.PNG',
+      image: dkDesignGuided,
+      title: 'Step-by-Step In-Context Practice',
+      represents: 'Decisions 02, 03 & 04',
+      summary:
+        'Walks users sequentially on an active keyboard: Step 1 confirms the green “മ” toggle, prompts typing “njan”, highlights the suggested word “ഞാൻ”, and guides tapping Send.',
+      annotations: [
+        'Audio speaker stays anchored top-right on every screen',
+        'Instructions match live keyboard feedback one beat at a time',
+        'Practice happens on a real keyboard rather than passive slides',
+      ],
     },
     {
-      no: 'DECISION 06',
-      title: 'Break onboarding into focused learning steps',
-      priority: 'P2 · Supporting',
-      problem:
-        'Presenting multiple instructions together can make it difficult to understand individual features.',
-      decision:
-        'I explored organising the learning experience around individual feature explanations.',
-      outcome:
-        'Expected benefit: Users could focus on understanding one feature at a time.',
+      stage: '03 · PRACTICE & REPEAT LOOP',
+      tag: 'CONFIRM_REPEAT.PNG',
+      image: dkDesignRepeat,
+      title: 'Check Understanding Before Moving On',
+      represents: 'Decisions 02 & 04',
+      summary:
+        'Summarises what was accomplished (“മലയാളത്തിൽ മെസേജുകൾ അയക്കാം”) and asks “Step 1 മനസ്സിലായോ?” with two options: “അതെ, മനസ്സിലായി.” (next feature) or “ഇല്ല, വീണ്ടും പറഞ്ഞുതരൂ.” (repeat step).',
+      annotations: [
+        'Reinforces retention through explicit check-in before advancing',
+        'Allows older users to replay guidance without shame or dead-ends',
+      ],
+    },
+  ],
+  firstAudit: [
+    {
+      tested: 'Understanding the entry screen',
+      observed: 'Users interacted with action buttons before reading the instructional text.',
     },
     {
-      no: 'DECISION 07',
-      title: 'Explore repeatable audio guidance',
-      priority: 'P2 · Supporting',
-      problem:
-        'Users may not understand an instruction the first time they hear it.',
-      decision:
-        'I identified repeatable audio guidance as an opportunity to make the learning experience more flexible.',
-      outcome:
-        'Expected benefit: Users could listen again whenever they needed additional assistance.',
+      tested: 'Understanding the instructions',
+      observed: 'Text alone was not sufficient for older family members to follow confidently.',
     },
     {
-      no: 'DECISION 08',
-      title: 'Use clear, action-oriented button labels',
-      priority: 'P3 · Interaction',
-      problem: 'Users need to understand what each action will do.',
-      decision:
-        'I used direct Malayalam labels: “സഹായം വേണം” and “ഇപ്പോൾ വേണ്ട”.',
-      outcome:
-        'The choices communicate whether users want assistance or prefer to skip onboarding.',
+      tested: 'Discovering audio assistance',
+      observed: 'Once noticed and heard, users followed the guidance accurately.',
+    },
+    {
+      tested: 'Completing the guided steps',
+      observed: 'Audio prompts helped testers act independently rather than asking at each screen.',
+    },
+  ],
+  iterations: [
+    {
+      no: 'ITERATION 01',
+      title: 'From text-based guidance to audio-supported guidance',
+      before: 'Initial text-heavy prompt where parents skipped the paragraph and tapped buttons blindly.',
+      after: 'Added prominent speaker audio assistance across the entry and onboarding steps while keeping readable Malayalam text.',
+      why: 'Initial validation showed users were not reading instructions before tapping.',
+    },
+    {
+      no: 'ITERATION 02',
+      title: 'From passive instructions to guided interaction & repeat loop',
+      before: 'Static feature cards showing multiple keyboard modes simultaneously without practice.',
+      after: 'Introduced live step-by-step practice (മ toggle -> type njan -> tap ഞാൻ -> Send) plus an explicit “Repeat or Continue” check.',
+      why: 'Goal shifted from telling users what features exist to helping them practise how to use them independently.',
+    },
+  ],
+  reauditChecklist: [
+    {
+      criterion: 'Entry screen comprehension',
+      check: 'Can users distinguish the two paths (സഹായം വേണം vs ഇപ്പോൾ വേണ്ട)?',
+      status: 'OBSERVED · IMPROVED WITH AUDIO',
+      observed: true,
+    },
+    {
+      criterion: 'Audio discoverability',
+      check: 'Can users identify and trigger the audio assistance button?',
+      status: 'OBSERVED · FAMILY RETEST',
+      observed: true,
+    },
+    {
+      criterion: 'Instruction comprehension',
+      check: 'Can users understand what action to perform next?',
+      status: 'OBSERVED · FAMILY RETEST',
+      observed: true,
+    },
+    {
+      criterion: 'Task completion',
+      check: 'Can users complete guided steps independently without human prompting?',
+      status: 'OBSERVED · FAMILY RETEST',
+      observed: true,
+    },
+    {
+      criterion: 'Repeat / Continue navigation',
+      check: 'Can users repeat a step or advance to the next feature cleanly?',
+      status: 'DESIGNED · NEEDS BROADER TESTING',
+      observed: false,
+    },
+    {
+      criterion: 'Experienced-user skip path',
+      check: 'Can confident users bypass onboarding immediately via ഇപ്പോൾ വേണ്ട?',
+      status: 'DESIGNED · NEEDS BROADER TESTING',
+      observed: false,
+    },
+  ],
+  whyThisWorks: [
+    {
+      num: '01.',
+      title: 'Reduces first-use confusion',
+      body: 'Users receive structured, spoken guidance instead of guessing unfamiliar icons through trial and error.',
+    },
+    {
+      num: '02.',
+      title: 'Improves feature discoverability',
+      body: 'Key capabilities like Malayalam typing and Voice Typing become part of an intentional first-run journey.',
+    },
+    {
+      num: '03.',
+      title: 'Supports different learning preferences',
+      body: 'Malayalam UI text paired with audio narration supports both readers and listeners comfortably.',
+    },
+    {
+      num: '04.',
+      title: 'Encourages independent usage',
+      body: 'Interactive practice and repeatable steps help older users build confidence without external help.',
+    },
+    {
+      num: '05.',
+      title: 'Preserves speed for experienced users',
+      body: 'The “ഇപ്പോൾ വേണ്ട” exit lets confident users skip straight into typing with zero delay.',
+    },
+  ],
+  lessonsLearned: [
+    {
+      num: '01.',
+      title: 'Observe before designing',
+      body: 'Investigating real user behaviour across age groups prevented redesigning screens blindly.',
+    },
+    {
+      num: '02.',
+      title: 'Design for different abilities',
+      body: 'Users of the same product need different levels of scaffolding; a single forced flow rarely fits everyone.',
+    },
+    {
+      num: '03.',
+      title: 'Accessibility goes beyond visuals',
+      body: 'Audio guidance and native-language copy bridge usability gaps that contrast and typography alone cannot solve.',
+    },
+    {
+      num: '04.',
+      title: 'Validate assumptions through interaction',
+      body: 'A screen that looks obvious in Figma can behave completely differently when family members tap through it live.',
+    },
+    {
+      num: '05.',
+      title: 'Iterate based on evidence',
+      body: 'Seeing parents skip written copy directly drove the pivot to audio-supported onboarding.',
+    },
+    {
+      num: '06.',
+      title: 'Good UX balances guidance and freedom',
+      body: 'Offering help without forcing it on experienced users creates a respectful, flexible product experience.',
     },
   ],
 };
