@@ -87,10 +87,10 @@ export default function DeshKeyboardPage() {
             {
               y: 0,
               opacity: 1,
-              duration: 0.58,
+              duration: 0.52,
               ease: 'power3.out',
               clearProps: 'transform',
-              scrollTrigger: { trigger: item, start: 'top 94%', once: true },
+              scrollTrigger: { trigger: item, start: 'top 98%', once: true },
             }
           );
         });
@@ -135,7 +135,7 @@ export default function DeshKeyboardPage() {
 
           {/* Hero Specs Header (Final screens moved cleanly into Section 06 Solution) */}
           <header className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="dk-enter lg:col-span-7">
+            <div className="dk-enter lg:col-span-7 min-w-0">
               <div className="flex items-center gap-2 font-mono text-[13px] font-medium uppercase text-[#111212]">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#36C5F0]" />
                 <span>FREELANCE · EXISTING PRODUCT UX AUDIT</span>
@@ -164,9 +164,9 @@ export default function DeshKeyboardPage() {
             </div>
 
             {/* 2x2 Rotated Pastel Sticky Specs */}
-            <div className="dk-enter lg:col-span-5 grid grid-cols-2 gap-5 pt-2">
+            <div className="dk-enter lg:col-span-5 grid grid-cols-2 gap-5 p-2.5 pt-2 min-w-0">
               {stickies.map((st) => (
-                <div key={st.label} style={{ transform: `rotate(${st.rot})` }}>
+                <div key={st.label} className="min-w-0" style={{ transform: `rotate(${st.rot})` }}>
                   <div
                     className={`h-full border-2 border-[#111212] p-5 shadow-[4px_4px_0_0_#111212] ${BOX_INTERACT}`}
                     style={{ backgroundColor: st.bg }}
@@ -585,7 +585,7 @@ export default function DeshKeyboardPage() {
                     key={stg.stage}
                     className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
                   >
-                    <div className="lg:col-span-6">
+                    <div className="lg:col-span-6 min-w-0">
                       <SquareShotFrame
                         src={stg.image}
                         alt={stg.title}
@@ -596,7 +596,7 @@ export default function DeshKeyboardPage() {
                       />
                     </div>
 
-                    <div className="dk-reveal-item lg:col-span-6 space-y-5">
+                    <div className="dk-reveal-item lg:col-span-6 min-w-0 space-y-5">
                       <div
                         className={`border-2 border-[#111212] bg-white p-6 shadow-[4px_4px_0_0_#111212] ${BOX_INTERACT}`}
                       >
@@ -640,7 +640,7 @@ export default function DeshKeyboardPage() {
               />
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                <div className="lg:col-span-5">
+                <div className="lg:col-span-5 min-w-0">
                   <SquareShotFrame
                     src={DESH_KEYBOARD_DATA.auditImages.initialDesign}
                     alt="Initial Malayalam onboarding design tested with family members"
@@ -652,7 +652,7 @@ export default function DeshKeyboardPage() {
                   />
                 </div>
 
-                <div className="lg:col-span-7 space-y-5">
+                <div className="lg:col-span-7 min-w-0 space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {DESH_KEYBOARD_DATA.firstAudit.map((row) => (
                       <div
@@ -962,7 +962,7 @@ export default function DeshKeyboardPage() {
                     </div>
                   </div>
 
-                  <div className="md:col-span-6 h-full flex items-center justify-center p-1.5 sm:p-2 min-h-0">
+                  <div className="md:col-span-6 h-full flex items-center justify-center p-2.5 min-h-0 min-w-0">
                     <SelectionBox
                       color="#FFFFFF"
                       strokeWidth={2}

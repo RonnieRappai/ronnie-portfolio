@@ -189,24 +189,29 @@ export function SamsgecVisual({ compact = false }) {
 
 export function SamsEmailParserDiagram() {
   return (
-    <div className="border-2 border-[#111212] bg-[#F1F2F3] p-6 md:p-8">
+    <div className="border-2 border-[#111212] bg-[#F1F2F3] p-5 md:p-7">
       <p className="font-mono text-[11px] uppercase tracking-wider text-[#767777]">
         AUTOMATED EMAIL ID PARSING PATTERN
       </p>
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-mono text-[18px] sm:text-[26px] font-bold">
-        <span className="border-2 border-[#111212] bg-white px-3 py-1.5 text-[#111212]">
-          PKD
-        </span>
+      <div className="mt-5 flex flex-wrap items-start justify-center gap-2 font-mono text-[16px] sm:text-[19px] xl:text-[21px] font-bold">
         <div className="flex flex-col items-center">
-          <span className="border-2 border-[#111212] bg-[#36C5F0] px-3 py-1.5 text-[#111212]">
+          <span className="border-2 border-[#111212] bg-white px-2.5 py-1.5 text-[#111212]">
+            PKD
+          </span>
+          <span className="mt-1.5 text-[11px] font-medium text-[#767777]">
+            College
+          </span>
+        </div>
+        <div className="flex flex-col items-center">
+          <span className="border-2 border-[#111212] bg-[#36C5F0] px-2.5 py-1.5 text-[#111212]">
             29
           </span>
-          <span className="mt-1.5 text-[11px] font-medium text-[#111212]">
+          <span className="mt-1.5 text-[11px] font-medium text-[#111212] whitespace-nowrap">
             Academic Year
           </span>
         </div>
         <div className="flex flex-col items-center">
-          <span className="border-2 border-[#111212] bg-[#111212] px-3 py-1.5 text-white">
+          <span className="border-2 border-[#111212] bg-[#111212] px-2.5 py-1.5 text-white">
             CS
           </span>
           <span className="mt-1.5 text-[11px] font-medium text-[#767777]">
@@ -214,17 +219,24 @@ export function SamsEmailParserDiagram() {
           </span>
         </div>
         <div className="flex flex-col items-center">
-          <span className="border-2 border-[#111212] bg-[#ECB22E] px-3 py-1.5 text-[#111212]">
+          <span className="border-2 border-[#111212] bg-[#ECB22E] px-2.5 py-1.5 text-[#111212]">
             058
           </span>
-          <span className="mt-1.5 text-[11px] font-medium text-[#767777]">
+          <span className="mt-1.5 text-[11px] font-medium text-[#767777] whitespace-nowrap">
             Roll No
           </span>
         </div>
-        <span className="text-[#767777]">@gmail.com</span>
+        <div className="flex flex-col items-center">
+          <span className="border-2 border-transparent py-1.5 text-[#767777]">
+            @gmail.com
+          </span>
+          <span className="mt-1.5 text-[11px] font-medium text-[#767777]">
+            Domain
+          </span>
+        </div>
       </div>
-      <div className="mt-6 flex items-center justify-center gap-2 text-[13px] text-[#454747]">
-        <FilePdf size={16} className="text-[#E01E5A]" />
+      <div className="mt-5 flex items-center justify-center gap-2 text-[13px] text-[#454747]">
+        <FilePdf size={16} className="shrink-0 text-[#E01E5A]" />
         <span>Also handles Lateral Entry (LET) prefix patterns (LPKD23CS)</span>
       </div>
     </div>

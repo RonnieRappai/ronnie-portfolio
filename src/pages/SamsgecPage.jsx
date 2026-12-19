@@ -161,7 +161,7 @@ export default function SamsgecPage() {
 
           {/* Hero Specs Header (Final screens sit inside Solution Sections below) */}
           <header className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="sm-enter lg:col-span-7">
+            <div className="sm-enter lg:col-span-7 min-w-0">
               <div className="flex items-center gap-2 font-mono text-[13px] font-medium uppercase text-[#111212]">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#111212]" />
                 <span>PRODUCT UX · COLLEGE PLATFORM</span>
@@ -190,9 +190,9 @@ export default function SamsgecPage() {
             </div>
 
             {/* 2x2 Rotated Pastel Sticky Specs */}
-            <div className="sm-enter lg:col-span-5 grid grid-cols-2 gap-5 pt-2">
+            <div className="sm-enter lg:col-span-5 grid grid-cols-2 gap-5 p-2.5 pt-2 min-w-0">
               {stickies.map((st) => (
-                <div key={st.label} style={{ transform: `rotate(${st.rot})` }}>
+                <div key={st.label} className="min-w-0" style={{ transform: `rotate(${st.rot})` }}>
                   <div
                     className={`h-full border-2 border-[#111212] p-5 shadow-[4px_4px_0_0_#111212] ${BOX_INTERACT}`}
                     style={{ backgroundColor: st.bg }}
@@ -396,7 +396,7 @@ export default function SamsgecPage() {
               <div className="space-y-16 md:space-y-20">
                 {/* Stage 01: Initial Design */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                  <div className="lg:col-span-6">
+                  <div className="lg:col-span-6 min-w-0">
                     <CaseStudyShotFrame
                       src={SAMSGEC_DATA.designImages.initialDesign}
                       alt="SAMSGEC Initial Design screen showing scheme, semester, exam month/year, PDF upload, and history table"
@@ -408,7 +408,7 @@ export default function SamsgecPage() {
                     />
                   </div>
 
-                  <div className="sm-reveal-item lg:col-span-6 space-y-5">
+                  <div className="sm-reveal-item lg:col-span-6 min-w-0 space-y-5">
                     <div
                       className={`border-2 border-[#111212] bg-white p-6 shadow-[4px_4px_0_0_#111212] ${BOX_INTERACT}`}
                     >
@@ -463,7 +463,7 @@ export default function SamsgecPage() {
 
                 {/* Stage 02: Iterated Automated PDF Parser + Verification (Exact Same Left-Image / Right-Cards Layout) */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                  <div className="lg:col-span-6">
+                  <div className="lg:col-span-6 min-w-0">
                     <CaseStudyShotFrame
                       src={SAMSGEC_DATA.designImages.pdfParser}
                       alt="SAMSGEC automated PDF parser uploading university results and displaying pre-publish draft verification"
@@ -475,7 +475,7 @@ export default function SamsgecPage() {
                     />
                   </div>
 
-                  <div className="sm-reveal-item lg:col-span-6 space-y-5">
+                  <div className="sm-reveal-item lg:col-span-6 min-w-0 space-y-5">
                     <div
                       className={`border-2 border-[#111212] bg-white p-6 shadow-[4px_4px_0_0_#111212] ${BOX_INTERACT}`}
                     >
@@ -562,7 +562,7 @@ export default function SamsgecPage() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                <div className="lg:col-span-6">
+                <div className="lg:col-span-6 min-w-0">
                   <CaseStudyShotFrame
                     src={SAMSGEC_DATA.designImages.directorySync}
                     alt="SAMSGEC Directory Sync screen automatically grouping 1,253 students across 18 department and admission year batches"
@@ -574,7 +574,7 @@ export default function SamsgecPage() {
                   />
                 </div>
 
-                <div className="sm-reveal-item lg:col-span-6 space-y-5">
+                <div className="sm-reveal-item lg:col-span-6 min-w-0 space-y-5">
                   <div className={`shadow-[4px_4px_0_0_#111212] ${BOX_INTERACT}`}>
                     <SamsEmailParserDiagram />
                   </div>
@@ -726,7 +726,7 @@ export default function SamsgecPage() {
                     </div>
                   </div>
 
-                  <div className="md:col-span-6 h-full flex items-center justify-center p-1.5 sm:p-2 min-h-0">
+                  <div className="md:col-span-6 h-full flex items-center justify-center p-2.5 min-h-0 min-w-0">
                     <SelectionBox
                       color="#111212"
                       strokeWidth={2}

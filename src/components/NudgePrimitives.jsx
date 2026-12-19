@@ -238,39 +238,41 @@ export function CaseStudyShotFrame({
   caption,
 }) {
   return (
-    <div>
-      <SelectionBox
-        color={borderColor}
-        strokeWidth={2}
-        handleFill={handleFill}
-        handleBorder="#111212"
-        handleSize={16}
-        className="w-full aspect-square bg-white overflow-visible"
-      >
-        <div className="absolute inset-0 overflow-hidden bg-white">
-          {tag && (
-            <span
-              className="absolute right-3 top-3 z-20 inline-flex items-center justify-center border border-[#111212] px-2.5 py-1.5 text-center font-mono text-[10.5px] lg:text-[11px] font-semibold uppercase leading-none tracking-tight"
-              style={{ backgroundColor: tagBg, color: tagText }}
-            >
-              {tag}
-            </span>
-          )}
-          <div className="cs-shot-media h-full w-full">
-            {children || (
-              <SkeletonImg
-                src={src}
-                alt={alt}
-                loading="lazy"
-                className="h-full w-full object-contain scale-[1.22]"
-              />
+    <div className="min-w-0">
+      <div className="p-[10px]">
+        <SelectionBox
+          color={borderColor}
+          strokeWidth={2}
+          handleFill={handleFill}
+          handleBorder="#111212"
+          handleSize={16}
+          className="w-full aspect-square bg-white overflow-visible"
+        >
+          <div className="absolute inset-0 overflow-hidden bg-white">
+            {tag && (
+              <span
+                className="absolute right-3 top-3 z-20 inline-flex items-center justify-center border border-[#111212] px-2.5 py-1.5 text-center font-mono text-[10.5px] lg:text-[11px] font-semibold uppercase leading-none tracking-tight"
+                style={{ backgroundColor: tagBg, color: tagText }}
+              >
+                {tag}
+              </span>
             )}
+            <div className="cs-shot-media h-full w-full">
+              {children || (
+                <SkeletonImg
+                  src={src}
+                  alt={alt}
+                  loading="lazy"
+                  className="h-full w-full object-contain scale-[1.22]"
+                />
+              )}
+            </div>
           </div>
-        </div>
-      </SelectionBox>
+        </SelectionBox>
+      </div>
       {caption && (
         <div
-          className={`mt-4 border-2 border-[#111212] bg-[#111212] px-4 py-3 text-white shadow-[4px_4px_0_0_#36C5F0] ${CASE_STUDY_BOX_HOVER}`}
+          className={`mt-2 mx-[10px] border-2 border-[#111212] bg-[#111212] px-4 py-3 text-white shadow-[4px_4px_0_0_#36C5F0] ${CASE_STUDY_BOX_HOVER}`}
         >
           <p className="font-editorial text-[14.5px] md:text-[16px] leading-[1.45] text-white">
             {caption}
