@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Playful Daisy Flower -->
+    <circle cx="200" cy="186" r="32" stroke="#D97706" stroke-width="11"/>
+    <path d="M200 152 C176 92 224 92 200 152"/>
+    <path d="M230 172 C292 142 304 196 234 192"/>
+    <path d="M220 212 C264 268 212 290 202 220"/>
+    <path d="M180 212 C136 268 188 290 198 220"/>
+    <path d="M170 172 C108 142 96 196 166 192"/>
+    <path d="M200 256 C202 296 198 326 200 344" stroke="#15803D" stroke-width="10"/>
+    <path d="M200 314 Q238 292 252 310 Q232 332 200 314" stroke="#15803D" stroke-width="9"/>
+  
+  </g>
+</svg>

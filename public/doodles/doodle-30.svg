@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Creative Flame Spark -->
+    <path d="M204 82 C214 134 274 154 274 222 C274 278 240 314 198 314 C154 314 124 278 126 226 C128 186 156 164 164 140 C174 166 190 166 196 146 C202 126 194 104 204 82 Z"/>
+    <path d="M198 202 C218 228 222 274 198 278 C174 274 178 228 198 202 Z" stroke="#E01E5A" stroke-width="10"/>
+    <path d="M104 122 L120 134" stroke="#D97706" stroke-width="9"/>
+    <path d="M296 122 L280 134" stroke="#D97706" stroke-width="9"/>
+  
+  </g>
+</svg>

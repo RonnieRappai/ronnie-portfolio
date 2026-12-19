@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Paper Airplane + Loop -->
+    <path d="M326 98 L82 184 L166 226 L326 98 Z"/>
+    <path d="M326 98 L238 292 L166 226"/>
+    <path d="M166 226 L168 282 L204 258"/>
+    <path d="M74 282 C98 298 122 288 128 264" stroke="#0284C7" stroke-width="9" stroke-dasharray="14 18"/>
+    <path d="M138 250 C142 242 146 236 150 232" stroke="#0284C7" stroke-width="9"/>
+  
+  </g>
+</svg>

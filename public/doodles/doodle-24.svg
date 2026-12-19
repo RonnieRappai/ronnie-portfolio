@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Cute Happy Cat Face -->
+    <path d="M116 160 L122 92 L172 132 Q200 126 228 132 L278 92 L284 160 C310 198 298 278 200 284 C102 278 90 198 116 160 Z"/>
+    <path d="M164 190 L164 198"/>
+    <path d="M236 190 L236 198"/>
+    <path d="M194 214 L206 214 L200 222 Z" stroke="#E01E5A" stroke-width="8"/>
+    <path d="M178 232 Q190 244 200 232 Q210 244 222 232"/>
+    <path d="M84 204 L118 208" stroke="#D97706" stroke-width="8"/>
+    <path d="M82 228 L118 224" stroke="#D97706" stroke-width="8"/>
+    <path d="M316 204 L282 208" stroke="#D97706" stroke-width="8"/>
+    <path d="M318 228 L282 224" stroke="#D97706" stroke-width="8"/>
+  
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Crescent Moon + Little Stars -->
+    <path d="M226 102 C164 106 124 154 128 214 C132 274 180 312 246 300 C206 286 184 246 188 198 C192 154 206 124 226 102 Z"/>
+    <path d="M268 124 L268 164 M248 144 L288 144" stroke="#D97706" stroke-width="9"/>
+    <path d="M296 206 L296 232 M283 219 L309 219" stroke="#D97706" stroke-width="8"/>
+    <circle cx="242" cy="212" r="5" fill="#0284C7" stroke="#0284C7"/>
+  
+  </g>
+</svg>

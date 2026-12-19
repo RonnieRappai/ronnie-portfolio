@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Studio Headphones + Notes -->
+    <path d="M98 226 C94 140 136 98 200 98 C264 98 306 140 302 226"/>
+    <path d="M84 218 C84 202 118 202 118 218 L118 286 C118 302 84 302 84 286 Z"/>
+    <path d="M282 218 C282 202 316 202 316 218 L316 286 C316 302 282 302 282 286 Z"/>
+    <path d="M178 238 L178 182 L222 172 L222 228" stroke="#0284C7" stroke-width="9"/>
+    <circle cx="168" cy="242" r="12" stroke="#0284C7" stroke-width="9"/>
+    <circle cx="212" cy="232" r="12" stroke="#0284C7" stroke-width="9"/>
+  
+  </g>
+</svg>

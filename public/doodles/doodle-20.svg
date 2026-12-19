@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Winner Trophy -->
+    <path d="M136 112 L264 112 C264 186 244 234 200 238 C156 234 136 186 136 112 Z"/>
+    <path d="M136 132 C98 130 92 178 138 186"/>
+    <path d="M264 132 C302 130 308 178 262 186"/>
+    <path d="M200 238 L200 296"/>
+    <path d="M150 298 L250 298 L258 324 L142 324 Z"/>
+    <path d="M188 152 L202 138 L202 198" stroke="#D97706" stroke-width="10"/>
+    <path d="M98 84 L116 96" stroke="#D97706" stroke-width="9"/>
+    <path d="M302 84 L284 96" stroke="#D97706" stroke-width="9"/>
+  
+  </g>
+</svg>

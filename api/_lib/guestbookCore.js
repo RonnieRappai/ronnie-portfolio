@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { get, list, put } from '@vercel/blob';
+import { applyFiveDayRotation } from './curatedDoodlePool.js';
 
 const ENTRY_PREFIX = 'guestbook/entries/';
 const PRIVATE_ENTRY_PREFIX = 'guestbook/private/';
@@ -246,7 +247,10 @@ export async function handleGuestbookGet(request, env = process.env) {
     getGlobalDoodleTotal(creds),
   ]);
 
-  const mainEntries = mainPage.items.slice(0, MAX_MAIN_CARDS);
+  const mainEntries = mainPage.items
+    .slice(0, MAX_MAIN_CARDS)
+    .map((entry) => applyFiveDayRotation(entry))
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   const personalEntries = personalPage.items;
   const entries = [...personalEntries, ...mainEntries];
 

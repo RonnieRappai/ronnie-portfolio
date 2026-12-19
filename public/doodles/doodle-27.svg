@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Crisp Diamond Gem -->
+    <path d="M134 118 L266 118 L314 182 L200 314 L86 182 Z"/>
+    <path d="M86 182 L314 182"/>
+    <path d="M134 118 L158 182 L200 314 L242 182 L266 118"/>
+    <path d="M168 78 L174 96" stroke="#0284C7" stroke-width="9"/>
+    <path d="M232 78 L226 96" stroke="#0284C7" stroke-width="9"/>
+    <path d="M296 98 L280 110" stroke="#0284C7" stroke-width="9"/>
+  
+  </g>
+</svg>

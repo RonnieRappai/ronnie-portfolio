@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Friendly Waving Hand -->
+    <path d="M138 224 L118 148 C114 134 134 128 140 144 L162 206"/>
+    <path d="M162 206 L160 112 C160 96 184 96 184 114 L188 198"/>
+    <path d="M188 198 L206 108 C210 92 234 96 230 114 L214 204"/>
+    <path d="M214 204 L250 132 C258 118 278 128 268 144 L238 232"/>
+    <path d="M138 224 C134 278 164 316 208 312 C244 308 262 276 238 232"/>
+    <path d="M84 136 Q78 116 94 102" stroke="#15803D" stroke-width="9"/>
+    <path d="M294 118 Q312 132 308 156" stroke="#15803D" stroke-width="9"/>
+  
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Electric Lightning Bolt -->
+    <path d="M228 74 L126 212 L198 212 L172 326 L278 184 L204 184 Z"/>
+    <path d="M106 124 L132 140" stroke="#D97706" stroke-width="9"/>
+    <path d="M94 166 L122 172" stroke="#D97706" stroke-width="9"/>
+    <path d="M274 252 L300 266" stroke="#D97706" stroke-width="9"/>
+    <path d="M286 214 L314 220" stroke="#D97706" stroke-width="9"/>
+  
+  </g>
+</svg>

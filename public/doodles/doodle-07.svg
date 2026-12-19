@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Steaming Coffee Mug -->
+    <path d="M98 176 C98 168 258 168 258 176 L248 290 C244 318 220 330 178 330 C136 330 112 318 108 290 Z"/>
+    <path d="M256 196 C294 192 312 212 308 242 C304 268 282 280 250 278"/>
+    <path d="M84 334 Q180 342 276 334"/>
+    <path d="M142 146 C134 128 152 114 146 98" stroke="#D97706" stroke-width="9"/>
+    <path d="M214 146 C206 128 224 114 218 98" stroke="#D97706" stroke-width="9"/>
+    <path d="M180 132 C164 114 152 96 164 82 C173 72 180 86 180 86 C180 86 187 72 196 82 C208 96 196 114 180 132 Z" stroke="#E01E5A" stroke-width="9"/>
+  
+  </g>
+</svg>

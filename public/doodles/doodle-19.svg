@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Smiling Sun -->
+    <path d="M200 132 C240 130 270 162 268 202 C266 242 238 270 198 268 C158 266 130 238 132 198 C134 158 162 134 200 132 Z"/>
+    <path d="M178 188 L178 194"/>
+    <path d="M222 188 L222 194"/>
+    <path d="M174 220 Q200 242 226 220" stroke="#E01E5A" stroke-width="9"/>
+    <path d="M200 74 L200 104" stroke="#D97706" stroke-width="10"/>
+    <path d="M200 296 L200 326" stroke="#D97706" stroke-width="10"/>
+    <path d="M74 200 L104 200" stroke="#D97706" stroke-width="10"/>
+    <path d="M296 200 L326 200" stroke="#D97706" stroke-width="10"/>
+    <path d="M112 112 L134 134" stroke="#D97706" stroke-width="10"/>
+    <path d="M266 266 L288 288" stroke="#D97706" stroke-width="10"/>
+    <path d="M288 112 L266 134" stroke="#D97706" stroke-width="10"/>
+    <path d="M134 266 L112 288" stroke="#D97706" stroke-width="10"/>
+  
+  </g>
+</svg>

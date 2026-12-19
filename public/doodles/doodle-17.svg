@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Hand-drawn COOL! -->
+    <path d="M116 164 C84 152 68 178 70 206 C72 234 92 246 118 234"/>
+    <path d="M158 160 C180 158 190 182 188 206 C186 230 172 244 152 242 C134 240 130 218 130 198 C130 174 140 162 158 160 Z"/>
+    <path d="M232 160 C254 158 264 182 262 206 C260 230 246 244 226 242 C208 240 204 218 204 198 C204 174 214 162 232 160 Z"/>
+    <path d="M284 158 L284 240 L322 238"/>
+    <path d="M348 152 L344 214" stroke="#0284C7" stroke-width="11"/>
+    <circle cx="344" cy="242" r="5" fill="#0284C7" stroke="#0284C7"/>
+    <path d="M104 278 Q210 264 318 278" stroke="#0284C7" stroke-width="10"/>
+  
+  </g>
+</svg>

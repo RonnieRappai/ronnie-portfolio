@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Pencil & Wavy Squiggle -->
+    <path d="M268 78 L316 126 L166 276 L104 294 L122 232 Z"/>
+    <path d="M242 104 L290 152"/>
+    <path d="M122 232 L166 276"/>
+    <path d="M110 274 L124 288" stroke="#111212" stroke-width="10"/>
+    <path d="M74 328 Q112 302 150 326 T226 324 T306 322" stroke="#0284C7" stroke-width="10"/>
+  
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Bright Lightbulb -->
+    <path d="M200 108 C150 108 122 146 126 188 C130 222 158 238 164 268 L236 268 C242 238 270 222 274 188 C278 146 250 108 200 108 Z"/>
+    <path d="M170 292 L230 292"/>
+    <path d="M178 316 L222 316"/>
+    <path d="M182 212 C180 192 220 192 218 212" stroke="#D97706" stroke-width="9"/>
+    <path d="M200 62 L200 84" stroke="#D97706" stroke-width="9"/>
+    <path d="M104 98 L120 116" stroke="#D97706" stroke-width="9"/>
+    <path d="M296 98 L280 116" stroke="#D97706" stroke-width="9"/>
+    <path d="M74 176 L98 178" stroke="#D97706" stroke-width="9"/>
+    <path d="M326 176 L302 178" stroke="#D97706" stroke-width="9"/>
+  
+  </g>
+</svg>

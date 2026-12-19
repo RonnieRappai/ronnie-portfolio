@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Hand-drawn LOVE + Heart -->
+    <path d="M76 146 L76 214 L112 212"/>
+    <path d="M146 150 C166 148 176 168 174 188 C172 208 158 218 140 216 C122 214 118 194 118 178 C118 160 128 152 146 150 Z"/>
+    <path d="M190 150 L212 214 L236 148"/>
+    <path d="M286 148 L254 148 L254 214 L288 212"/>
+    <path d="M254 180 L282 180"/>
+    <path d="M200 318 C156 286 132 258 150 238 C164 224 186 236 200 256 C214 236 236 224 250 238 C268 258 244 286 200 318 Z" stroke="#E01E5A" stroke-width="11"/>
+  
+  </g>
+</svg>

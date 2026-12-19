@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Cozy Cactus Pot -->
+    <path d="M144 252 L256 252 L242 326 L158 326 Z"/>
+    <path d="M180 252 L180 142 C180 116 220 116 220 142 L220 252"/>
+    <path d="M180 198 L152 198 C136 198 136 164 152 164"/>
+    <path d="M220 184 L248 184 C264 184 264 150 248 150"/>
+    <path d="M200 112 C186 92 200 76 200 76 C200 76 214 92 200 112" stroke="#E01E5A" stroke-width="9"/>
+    <path d="M184 106 L216 106" stroke="#15803D" stroke-width="8"/>
+  
+  </g>
+</svg>

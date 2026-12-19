@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Star + Sparkle Lines (Doodle 28) -->
+    <path d="M98 156 C78 144 74 168 92 178 C110 188 106 212 80 206"/>
+    <path d="M126 154 L126 196 C126 214 156 214 156 196 L156 154"/>
+    <path d="M180 208 L180 154 L204 154 C222 154 222 182 204 182 L180 182"/>
+    <path d="M268 154 L238 154 L238 208 L270 208"/>
+    <path d="M238 180 L264 180"/>
+    <path d="M292 208 L292 154 L314 154 C330 154 330 180 312 180 L292 180 M310 180 L330 208"/>
+    <path d="M90 250 Q206 230 326 250" stroke="#D97706" stroke-width="11"/>
+    <path d="M132 274 Q212 260 290 274" stroke="#E01E5A" stroke-width="9"/>
+  
+  </g>
+</svg>

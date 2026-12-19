@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Confetti Party Popper -->
+    <path d="M98 302 L144 172 L228 256 Z"/>
+    <path d="M124 226 L174 276"/>
+    <path d="M194 156 Q226 112 264 128" stroke="#E01E5A" stroke-width="9"/>
+    <path d="M232 192 Q284 178 304 212" stroke="#0284C7" stroke-width="9"/>
+    <circle cx="240" cy="98" r="7" fill="#D97706" stroke="#D97706"/>
+    <circle cx="308" cy="148" r="7" fill="#E01E5A" stroke="#E01E5A"/>
+    <path d="M174 102 L182 122" stroke="#0284C7" stroke-width="9"/>
+  
+  </g>
+</svg>

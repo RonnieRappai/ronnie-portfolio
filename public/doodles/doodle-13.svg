@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Launching Rocket -->
+    <path d="M200 72 C246 116 254 196 238 258 L162 258 C146 196 154 116 200 72 Z"/>
+    <path d="M162 204 L118 248 L156 256"/>
+    <path d="M238 204 L282 248 L244 256"/>
+    <circle cx="200" cy="164" r="24" stroke="#0284C7" stroke-width="10"/>
+    <path d="M178 268 C172 302 192 328 200 338 C208 328 228 302 222 268" stroke="#E01E5A" stroke-width="10"/>
+    <path d="M104 128 L120 140" stroke="#D97706" stroke-width="9"/>
+    <path d="M296 128 L280 140" stroke="#D97706" stroke-width="9"/>
+  
+  </g>
+</svg>

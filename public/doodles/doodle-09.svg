@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#FFFFFF"/>
+  <g stroke="#111212" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Happy Winking Smiley -->
+    <path d="M202 82 C278 80 326 132 324 202 C322 276 270 322 198 320 C124 318 78 272 80 198 C82 126 128 84 202 82 Z"/>
+    <path d="M148 164 C148 152 154 152 154 164"/>
+    <path d="M226 162 Q244 146 262 162"/>
+    <path d="M142 224 Q202 278 260 222" stroke="#E01E5A" stroke-width="11"/>
+    <path d="M118 206 L136 214" stroke="#E01E5A" stroke-width="9"/>
+    <path d="M264 214 L282 206" stroke="#E01E5A" stroke-width="9"/>
+  
+  </g>
+</svg>
