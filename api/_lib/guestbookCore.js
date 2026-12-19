@@ -141,6 +141,25 @@ async function fetchSortedEntries(prefix, limit, creds, markOwn = false) {
   return { items, hasMore: page.hasMore };
 }
 
+async function countBlobsByPrefix(prefix, creds) {
+  let count = 0;
+  let cursor;
+  do {
+    const page = await list({ prefix, limit: 1000, cursor, ...creds });
+    count += page.blobs.length;
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return count;
+}
+
+async function getGlobalDoodleTotal(creds) {
+  const [mainTotal, privateTotal] = await Promise.all([
+    countBlobsByPrefix(ENTRY_PREFIX, creds),
+    countBlobsByPrefix(PRIVATE_ENTRY_PREFIX, creds),
+  ]);
+  return mainTotal + privateTotal;
+}
+
 async function readStreamJson(stream) {
   const text = await new Response(stream).text();
   return JSON.parse(text);
@@ -219,11 +238,12 @@ export async function handleGuestbookGet(request, env = process.env) {
     url.searchParams.get('owner') || request.headers.get('x-guestbook-owner')
   );
 
-  const [mainPage, personalPage] = await Promise.all([
+  const [mainPage, personalPage, globalTotal] = await Promise.all([
     fetchSortedEntries(ENTRY_PREFIX, mainLimit, creds, false),
     ownerHash
       ? fetchSortedEntries(`${PRIVATE_ENTRY_PREFIX}${ownerHash}/`, MAX_PRIVATE_CARDS, creds, true)
       : Promise.resolve({ items: [], hasMore: false }),
+    getGlobalDoodleTotal(creds),
   ]);
 
   const mainEntries = mainPage.items.slice(0, MAX_MAIN_CARDS);
@@ -238,7 +258,7 @@ export async function handleGuestbookGet(request, env = process.env) {
       personalEntries,
       mainCount: mainEntries.length,
       personalCount: personalEntries.length,
-      totalCount: entries.length,
+      totalCount: globalTotal,
       hasMore: false,
       nextCursor: null,
     },
@@ -380,9 +400,11 @@ export async function handleGuestbookPost(request, env = process.env) {
     ...creds,
   });
 
+  const totalCount = await getGlobalDoodleTotal(creds);
+
   return {
     status: 201,
     outcome: 'success',
-    body: { entry: { ...entry, isOwn: true } },
+    body: { entry: { ...entry, isOwn: true }, totalCount },
   };
 }

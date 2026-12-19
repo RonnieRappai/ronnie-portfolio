@@ -526,7 +526,8 @@ export default function GuestbookSection() {
         : (data.entries || []).filter((e) => e.isOwn);
       const combined = [...nextOwn, ...nextMain];
       setEntries(combined);
-      setTotalCount(combined.length);
+      const serverTotal = Number(data.totalCount);
+      setTotalCount(Number.isFinite(serverTotal) ? serverTotal : combined.length);
     } catch (err) {
       setErrorMsg(err.message || 'Unable to load guestbook wall.');
     } finally {
@@ -913,10 +914,12 @@ export default function GuestbookSection() {
         setEntries((prev) => {
           const ownList = prev.filter((x) => x.isOwn && x.id !== data.entry.id);
           const mainList = prev.filter((x) => !x.isOwn && x.id !== data.entry.id).slice(0, MAX_MAIN_CARDS);
-          const next = [{ ...data.entry, isOwn: true }, ...ownList, ...mainList];
-          setTotalCount(next.length);
-          return next;
+          return [{ ...data.entry, isOwn: true }, ...ownList, ...mainList];
         });
+        const serverTotal = Number(data.totalCount);
+        setTotalCount((prevTotal) =>
+          Number.isFinite(serverTotal) ? serverTotal : prevTotal + 1
+        );
       }
 
       setVisitorName('');
