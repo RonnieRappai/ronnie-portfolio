@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useState, useRef } from 'react';
 import gsap from 'gsap';
 import { startPortfolioAssetPreload, subscribePortfolioAssets } from '../utils/assetPreloader';
+import { markIntroSkipped } from './IntroSplash';
+import BookSessionModal from './BookSessionModal';
 
 const ThemeContext = createContext(null);
 
@@ -10,6 +12,7 @@ export function ThemeProvider({ children }) {
   const [introReplayKey, setIntroReplayKey] = useState(0);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
   const [assetProgress, setAssetProgress] = useState(0);
+  const [sessionModalOpen, setSessionModalOpen] = useState(false);
   const [introDone, setIntroDone] = useState(() => {
     if (typeof window === 'undefined') return true;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,6 +58,11 @@ export function ThemeProvider({ children }) {
     };
   }, [cursorEnabled]);
 
+  const skipIntro = () => {
+    markIntroSkipped();
+    setIntroDone(true);
+  };
+
   const replayIntro = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     setIntroDone(false);
@@ -68,13 +76,21 @@ export function ThemeProvider({ children }) {
         setCursorEnabled,
         introReplayKey,
         replayIntro,
+        skipIntro,
         introDone,
         setIntroDone,
         assetsLoaded,
         assetProgress,
+        sessionModalOpen,
+        openSessionModal: () => setSessionModalOpen(true),
+        closeSessionModal: () => setSessionModalOpen(false),
       }}
     >
       {children}
+      <BookSessionModal
+        open={sessionModalOpen}
+        onClose={() => setSessionModalOpen(false)}
+      />
       {cursorEnabled && (
         <div
           ref={cursorRef}
@@ -113,6 +129,9 @@ export function useTheme() {
       setIntroDone: () => {},
       assetsLoaded: true,
       assetProgress: 100,
+      sessionModalOpen: false,
+      openSessionModal: () => {},
+      closeSessionModal: () => {},
     };
   }
   return ctx;

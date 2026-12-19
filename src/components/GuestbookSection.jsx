@@ -11,6 +11,7 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { SelectionBox, HandUnderline, RuriPrimaryButton } from './NudgePrimitives';
+import { SkeletonImg } from './SkeletonUI';
 import { RRLogo } from './RRLogo';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,19 +31,38 @@ const BRUSH_SIZES = [
 ];
 
 const CANVAS_SIZE = 440;
-const MAX_WALL_CARDS = 10;
+const MAX_MAIN_CARDS = 10;
+const OWNER_STORAGE_KEY = 'rr_guestbook_owner_v1';
 
-// Golden-angle Fibonacci lattice spreading up to 10 cards across 3D sphere latitudes
-const SPHERE_POINTS = Array.from({ length: MAX_WALL_CARDS }, (_, i) => {
-  const y = 1 - ((i + 0.5) / MAX_WALL_CARDS) * 1.66 - 0.17; // -0.83 .. +0.83
+function getOrCreateOwnerToken() {
+  if (typeof window === 'undefined') return '';
+  try {
+    let token = window.localStorage.getItem(OWNER_STORAGE_KEY);
+    if (!token || !/^[A-Za-z0-9_-]{12,96}$/.test(token)) {
+      token =
+        typeof crypto !== 'undefined' && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
+      window.localStorage.setItem(OWNER_STORAGE_KEY, token);
+    }
+    return token;
+  } catch {
+    return '';
+  }
+}
+
+// Golden-angle Fibonacci lattice distributing cards cleanly across 3D sphere latitudes
+function getSpherePoint(idx, total) {
+  const safeTotal = Math.max(total, 1);
+  const y = 1 - ((idx + 0.5) / safeTotal) * 1.66 - 0.17; // -0.83 .. +0.83
   const r = Math.sqrt(Math.max(0.05, 1 - y * y));
-  const phi = i * 2.399963229728653; // golden angle
+  const phi = idx * 2.399963229728653; // golden angle
   return {
     vx: Math.cos(phi) * r,
     vy: y,
     vz: Math.sin(phi) * r,
   };
-});
+}
 
 function formatShortDate(isoString) {
   try {
@@ -338,7 +358,8 @@ function DoodleComposerForm({
       <RuriPrimaryButton
         type="submit"
         disabled={submitting}
-        label={submitting ? 'PINNING TO WALL...' : 'PIN IT TO THE WALL'}
+        loading={submitting}
+        label={submitting ? 'PINNING TO WALL' : 'PIN IT TO THE WALL'}
         className="w-full"
       />
 
@@ -490,11 +511,22 @@ export default function GuestbookSection() {
   const loadEntries = useCallback(async () => {
     try {
       setLoadingWall(true);
-      const res = await fetch('/api/guestbook?limit=10', { cache: 'no-store' });
+      const ownerToken = getOrCreateOwnerToken();
+      const query = ownerToken
+        ? `/api/guestbook?limit=${MAX_MAIN_CARDS}&owner=${encodeURIComponent(ownerToken)}`
+        : `/api/guestbook?limit=${MAX_MAIN_CARDS}`;
+      const res = await fetch(query, { cache: 'no-store' });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to load guestbook.');
-      setEntries((data.entries || []).slice(0, MAX_WALL_CARDS));
-      if (typeof data.totalCount === 'number') setTotalCount(data.totalCount);
+      const nextMain = Array.isArray(data.mainEntries)
+        ? data.mainEntries.slice(0, MAX_MAIN_CARDS)
+        : (data.entries || []).filter((e) => !e.isOwn).slice(0, MAX_MAIN_CARDS);
+      const nextOwn = Array.isArray(data.personalEntries)
+        ? data.personalEntries
+        : (data.entries || []).filter((e) => e.isOwn);
+      const combined = [...nextOwn, ...nextMain];
+      setEntries(combined);
+      setTotalCount(combined.length);
     } catch (err) {
       setErrorMsg(err.message || 'Unable to load guestbook wall.');
     } finally {
@@ -506,7 +538,7 @@ export default function GuestbookSection() {
     loadEntries();
   }, [loadEntries]);
 
-  const orbitEntries = useMemo(() => entries.slice(0, MAX_WALL_CARDS), [entries]);
+  const orbitEntries = useMemo(() => entries, [entries]);
 
   // 2-Axis 3D Spherical Trackball Orbit Loop (exact cmsspatialgallery inertia & depth projection)
   useEffect(() => {
@@ -581,9 +613,7 @@ export default function GuestbookSection() {
         const el = orbitCardRefs.current[idx];
         if (!el) return;
 
-        // Rescale evenly if fewer than MAX_WALL_CARDS exist by picking distributed sphere slots
-        const latticeIdx = Math.round((idx * MAX_WALL_CARDS) / Math.max(count, 1)) % MAX_WALL_CARDS;
-        const pt = SPHERE_POINTS[latticeIdx];
+        const pt = getSpherePoint(idx, count);
 
         const baseSize = mobileView
           ? idx % 2 === 0
@@ -859,10 +889,12 @@ export default function GuestbookSection() {
 
     setSubmitting(true);
     try {
+      const ownerToken = getOrCreateOwnerToken();
       const res = await fetch('/api/guestbook', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          ownerToken,
           name: cleanName,
           message: cleanMsg,
           includeDoodle: Boolean(doodleDataUrl),
@@ -878,10 +910,13 @@ export default function GuestbookSection() {
       }
 
       if (data.entry) {
-        setEntries((prev) =>
-          [data.entry, ...prev.filter((x) => x.id !== data.entry.id)].slice(0, MAX_WALL_CARDS)
-        );
-        setTotalCount((c) => c + 1);
+        setEntries((prev) => {
+          const ownList = prev.filter((x) => x.isOwn && x.id !== data.entry.id);
+          const mainList = prev.filter((x) => !x.isOwn && x.id !== data.entry.id).slice(0, MAX_MAIN_CARDS);
+          const next = [{ ...data.entry, isOwn: true }, ...ownList, ...mainList];
+          setTotalCount(next.length);
+          return next;
+        });
       }
 
       setVisitorName('');
@@ -925,7 +960,11 @@ export default function GuestbookSection() {
         handleFill="#FFFFFF"
         handleBorder="#111212"
         handleSize={12}
-        tag={`GUESTBOOK · ${Math.min(orbitEntries.length, MAX_WALL_CARDS)} OF ${totalCount} SHOWN`}
+        tag={
+          loadingWall
+            ? 'GUESTBOOK'
+            : `GUESTBOOK · ${totalCount} ${totalCount === 1 ? 'DOODLE' : 'DOODLES'}`
+        }
         tagBg="#FFFFFF"
         tagText="#111212"
         className="bg-white"
@@ -956,6 +995,26 @@ export default function GuestbookSection() {
             <CenterThankYouRRCard />
           </div>
 
+          {/* Orbiting Square White Polaroid Skeletons while loading */}
+          {loadingWall && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-around px-8 opacity-70"
+            >
+              {[0, 1, 2, 3].map((idx) => (
+                <div
+                  key={idx}
+                  className={`h-24 w-24 sm:h-32 sm:w-32 rounded-[3px] border border-[#111212]/15 bg-[#F1F2F3] p-2 animate-pulse shadow-sm ${
+                    idx === 1 || idx === 2 ? 'hidden md:block' : ''
+                  }`}
+                >
+                  <div className="h-3/4 w-full bg-[#E5E7EB]" />
+                  <div className="mt-2 h-2.5 w-2/3 bg-[#D3D5D9]" />
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Orbiting Square White Polaroid Cards (Capped at 10 · Click ONLY opens modal) */}
           {!loadingWall &&
             orbitEntries.map((note, idx) => (
@@ -976,7 +1035,7 @@ export default function GuestbookSection() {
               >
                 <div className="flex-1 w-full overflow-hidden bg-white flex items-center justify-center">
                   {note.doodleUrl ? (
-                    <img
+                    <SkeletonImg
                       src={note.doodleUrl}
                       alt={`Doodle by ${note.name}`}
                       draggable={false}
@@ -1118,7 +1177,7 @@ export default function GuestbookSection() {
 
               {selectedNote.doodleUrl && (
                 <div className="mt-3 aspect-square w-full border border-[#111212]/15 bg-white flex items-center justify-center overflow-hidden">
-                  <img
+                  <SkeletonImg
                     src={selectedNote.doodleUrl}
                     alt={`Doodle by ${selectedNote.name}`}
                     className="h-full w-full object-contain p-3"

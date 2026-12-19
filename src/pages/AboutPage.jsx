@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import {
-  ArrowUpRight,
   Briefcase,
   CaretDown,
   Certificate,
@@ -14,6 +13,7 @@ import {
 } from '@phosphor-icons/react';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
+import { SkeletonImg } from '../components/SkeletonUI';
 import {
   SelectionBox,
   RuriPrimaryButton,
@@ -53,11 +53,11 @@ function ToolBadgeIcon({ id }) {
   if (id === 'figma') {
     return (
       <svg viewBox="0 0 38 57" className="h-9 w-9 shrink-0" aria-hidden="true">
-        <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE" />
-        <path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83" />
-        <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262" />
-        <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E" />
-        <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF" />
+        <path d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19V0Z" fill="#F24E1E" />
+        <path d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19V0Z" fill="#FF7262" />
+        <path d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19V19Z" fill="#A259FF" />
+        <circle cx="28.5" cy="28.5" r="9.5" fill="#1ABCFE" />
+        <path d="M19 38H9.5a9.5 9.5 0 1 0 9.5 9.5V38Z" fill="#0ACF83" />
       </svg>
     );
   }
@@ -355,7 +355,7 @@ export default function AboutPage() {
                       className="w-[186px] bg-white p-2 border-2 border-[#111212] shadow-[6px_6px_0_0_#111212] -rotate-[4deg] md:-rotate-[6deg] transition-transform duration-300 hover:rotate-0 hover:scale-[1.03] active:scale-[0.98]"
                     >
                       <div className="h-[196px] w-full overflow-hidden bg-[#F1F2F3] border border-[#111212]/15">
-                        <img
+                        <SkeletonImg
                           src={IMAGES.heroPortrait}
                           alt="Ronnie Rappai"
                           loading="eager"
@@ -393,7 +393,7 @@ export default function AboutPage() {
                 rightSlot={
                   <RuriPrimaryButton
                     href={LINKS.resume}
-                    download
+                    download={LINKS.resumeFilename}
                     label="DOWNLOAD RESUME"
                     className="w-full sm:w-auto"
                   />
@@ -439,8 +439,8 @@ export default function AboutPage() {
             >
               <SectionTitle label="where I've designed!" title="EXPERIENCE" />
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 grid-flow-dense gap-5 items-stretch">
-                {/* Left Role Stack (Glitch-Free Desktop Hover · Mobile Click Drawer Directly Below Company) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                {/* Left Role Stack (Locked Non-Shifting Desktop Hover · Mobile Click Drawer Directly Below Company) */}
                 <div className="lg:col-span-5 flex flex-col gap-3">
                   {ABOUT_EXPERIENCE.map((item, idx) => {
                     const isActiveDesktop = item.id === activeExp.id;
@@ -468,9 +468,9 @@ export default function AboutPage() {
                             setMobileOpenExpId((prev) => (prev === item.id ? null : item.id));
                           }}
                           style={{ backgroundColor: item.bg }}
-                          className={`text-left p-4 border-2 transition-colors duration-200 active:scale-[0.99] ${
+                          className={`text-left p-4 border-2 transition-colors duration-200 lg:active:scale-100 active:scale-[0.99] ${
                             isActiveDesktop || isOpenMobile
-                              ? 'border-[#111212] shadow-md'
+                              ? 'border-[#111212] shadow-md opacity-100'
                               : 'border-transparent lg:opacity-80 lg:hover:opacity-100 lg:hover:border-[#111212]/40'
                           }`}
                         >
@@ -537,10 +537,10 @@ export default function AboutPage() {
                   })}
                 </div>
 
-                {/* Desktop Right Active Role Detail Stage — Fixed min-h prevents vertical height jumps during hover */}
+                {/* Desktop Right Active Role Detail Stage — generous min-h shows full content without scrollbars or shifting left cards */}
                 <div
                   ref={expStageRef}
-                  className="hidden lg:flex lg:col-span-7 lg:min-h-[480px] flex-col justify-between border-2 border-[#111212] bg-[#F1F2F3]/70 p-7"
+                  className="hidden lg:flex lg:col-span-7 lg:min-h-[560px] flex-col justify-between border-2 border-[#111212] bg-[#F1F2F3]/70 p-7"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -636,20 +636,12 @@ export default function AboutPage() {
                       </p>
 
                       <div className="mt-5 pt-4 border-t border-[#111212]/15">
-                        <a
+                        <RuriPrimaryButton
                           href={cert.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-cursor-invert="true"
-                          className="group inline-flex items-center justify-center gap-1.5 border border-[#111212] bg-[#111212] px-3.5 py-2 text-center font-mono text-[11px] font-medium uppercase leading-none text-white transition-colors hover:bg-[#36C5F0] hover:text-[#111212]"
-                        >
-                          <span>VERIFY CERTIFICATE</span>
-                          <ArrowUpRight
-                            size={14}
-                            weight="bold"
-                            className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          />
-                        </a>
+                          external
+                          label="CERTIFICATE"
+                          className="w-full sm:w-auto"
+                        />
                       </div>
                     </div>
                   </article>

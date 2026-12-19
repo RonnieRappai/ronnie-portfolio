@@ -33,6 +33,8 @@ export function startPortfolioAssetPreload() {
     new Set([
       IMAGES.heroPortrait,
       IMAGES.aboutPortrait,
+      IMAGES.deshProjectCover,
+      IMAGES.samsgecProjectCover,
       ...GRAPHIC_DESIGNS_GALLERY.map((g) => g.src),
       ...DAILY_UI_WORKS.map((d) => d.src),
     ])

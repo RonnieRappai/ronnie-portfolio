@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DAILY_UI_WORKS } from '../data/portfolioData';
 import { HandUnderline } from './NudgePrimitives';
+import { SkeletonImg } from './SkeletonUI';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -162,7 +163,7 @@ export default function DailyUiVelocitySection({ onOpenLightbox }) {
         />
 
         <div className="h-[200px] w-[165px] sm:h-[250px] sm:w-[205px] overflow-hidden bg-[#F1F2F3]">
-          <img
+          <SkeletonImg
             src={item.src}
             alt={item.title}
             loading="eager"

@@ -4,14 +4,18 @@ import { useTheme } from './ThemeContext';
 import { R_PATH, DOT_PATH } from './RRLogo';
 import { SelectionBox } from './NudgePrimitives';
 
-// Ensures loader shows strictly once per page load/refresh (never again on internal route navigation or remounts)
+// Ensures loader shows strictly once per initial site entry (never again on Home nav clicks or remounts)
 let introAlreadyShownInSession = false;
 
+export function markIntroSkipped() {
+  introAlreadyShownInSession = true;
+}
+
 export default function IntroSplash() {
-  const { setIntroDone, assetsLoaded, assetProgress } = useTheme();
+  const { introDone, setIntroDone, assetsLoaded, assetProgress } = useTheme();
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return false;
-    if (introAlreadyShownInSession) return false;
+    if (introAlreadyShownInSession || introDone) return false;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
   const [drawPct, setDrawPct] = useState(0);
@@ -25,13 +29,14 @@ export default function IntroSplash() {
   const dismissedRef = useRef(false);
 
   useEffect(() => {
-    if (introAlreadyShownInSession) {
+    if (introAlreadyShownInSession || introDone) {
+      introAlreadyShownInSession = true;
       setIntroDone(true);
       setVisible(false);
       return;
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [setIntroDone]);
+  }, [introDone, setIntroDone]);
 
   const finishSplash = () => {
     introAlreadyShownInSession = true;

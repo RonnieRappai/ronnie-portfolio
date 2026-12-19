@@ -4,28 +4,33 @@ import {
   House,
   Asterisk,
   Notebook,
-  Stack,
-  TreeStructure,
-  FileArrowDown,
+  ChatCircleText,
+  CalendarCheck,
   List,
   X,
 } from '@phosphor-icons/react';
 import { RRLogo } from './RRLogo';
-import { FolderTabStairIcon, PixelRuler } from './NudgePrimitives';
-import { LINKS } from '../data/portfolioData';
+import { PixelRuler } from './NudgePrimitives';
+import { useTheme } from './ThemeContext';
 
 const NAV_ITEMS = [
   { to: '/', label: 'HOME', Icon: House, exact: true },
   { to: '/about', label: 'ABOUT', Icon: Asterisk },
   { to: '/work', label: 'CASE STUDY', Icon: Notebook },
-  { to: '/services', label: 'SERVICES', Icon: Stack },
-  { to: '/journal', label: 'JOURNAL', Icon: TreeStructure },
-  { to: '/graphicdesign', label: 'PLAYGROUND', Icon: FolderTabStairIcon },
+  { to: '/contact', label: 'CONTACT', Icon: ChatCircleText },
 ];
 
 export default function SiteHeader() {
   const location = useLocation();
+  const { skipIntro, openSessionModal } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleHomeNavClick = () => {
+    skipIntro();
+    if (location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     setMobileOpen(false);
@@ -38,6 +43,7 @@ export default function SiteHeader() {
         <div className="flex items-center h-full">
           <Link
             to="/"
+            onClick={handleHomeNavClick}
             className="flex items-center pr-5 border-r border-[#E5E7EB] h-8"
             aria-label="Ronnie Rappai Home"
           >
@@ -54,6 +60,7 @@ export default function SiteHeader() {
                   key={item.to}
                   to={item.to}
                   end={item.exact}
+                  onClick={item.to === '/' ? handleHomeNavClick : undefined}
                   className={({ isActive }) => {
                     const active = isActive || isCaseActive;
                     return `flex h-full items-center gap-2 px-4 md:px-5 font-mono text-[13px] font-medium uppercase tracking-[-0.02em] transition-colors ${
@@ -71,19 +78,17 @@ export default function SiteHeader() {
           </nav>
         </div>
 
-        {/* Right Resume CTA + Mobile Menu Toggle */}
+        {/* Right Book 1:1 Session CTA + Mobile Menu Toggle */}
         <div className="flex items-center gap-2.5 md:gap-3">
-          <a
-            href={LINKS.resume}
-            target="_blank"
-            rel="noreferrer"
-            download
+          <button
+            type="button"
+            onClick={openSessionModal}
             data-cursor-invert="true"
-            className="inline-flex h-9 items-center gap-1.5 border border-[#111212] bg-white px-4 font-mono text-[12px] font-medium uppercase tracking-[-0.02em] text-[#111212] transition-colors hover:bg-[#111212] hover:text-white active:scale-95"
+            className="inline-flex h-9 items-center gap-1.5 border border-[#111212] bg-white px-3.5 sm:px-4 font-mono text-[11.5px] sm:text-[12px] font-medium uppercase tracking-[-0.02em] text-[#111212] whitespace-nowrap transition-colors hover:bg-[#111212] hover:text-white active:scale-95 cursor-pointer"
           >
-            <FileArrowDown size={15} weight="bold" />
-            <span>RESUME</span>
-          </a>
+            <CalendarCheck size={15} weight="bold" />
+            <span>BOOK 1:1 SESSION</span>
+          </button>
 
           <button
             type="button"
@@ -105,16 +110,20 @@ export default function SiteHeader() {
           <nav className="grid grid-cols-2 gap-2" aria-label="Mobile Navigation">
             {NAV_ITEMS.map((item) => {
               const Icon = item.Icon;
+              const isCaseActive =
+                item.to === '/work' && location.pathname.startsWith('/work');
               return (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.exact}
-                  className={({ isActive }) =>
-                    `flex items-center gap-2 border border-[#E5E7EB] px-3 py-2.5 font-mono text-[12px] font-medium uppercase ${
-                      isActive ? 'bg-[#36C5F0] text-[#111212] border-[#111212]' : 'text-[#111212]'
-                    }`
-                  }
+                  onClick={item.to === '/' ? handleHomeNavClick : undefined}
+                  className={({ isActive }) => {
+                    const active = isActive || isCaseActive;
+                    return `flex items-center gap-2 border border-[#E5E7EB] px-3 py-2.5 font-mono text-[12px] font-medium uppercase ${
+                      active ? 'bg-[#36C5F0] text-[#111212] border-[#111212]' : 'text-[#111212]'
+                    }`;
+                  }}
                 >
                   <Icon size={14} weight="fill" />
                   <span>{item.label}</span>

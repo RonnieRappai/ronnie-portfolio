@@ -2,8 +2,12 @@ import crypto from 'node:crypto';
 import { get, list, put } from '@vercel/blob';
 
 const ENTRY_PREFIX = 'guestbook/entries/';
+const PRIVATE_ENTRY_PREFIX = 'guestbook/private/';
 const DOODLE_PREFIX = 'guestbook/doodles/';
 const RATE_LIMIT_PREFIX = 'guestbook/ratelimits/';
+
+const MAX_MAIN_CARDS = 10;
+const MAX_PRIVATE_CARDS = 12;
 
 const MAX_NAME_LEN = 32;
 const MAX_MESSAGE_LEN = 200;
@@ -107,6 +111,36 @@ function hashClientIp(request) {
   return crypto.createHash('sha256').update(`rr-guestbook:${ip}`).digest('hex').slice(0, 24);
 }
 
+function resolveOwnerHash(rawToken) {
+  if (typeof rawToken !== 'string') return null;
+  const trimmed = rawToken.trim();
+  if (!/^[A-Za-z0-9_-]{12,96}$/.test(trimmed)) return null;
+  return crypto.createHash('sha256').update(`rr-owner:${trimmed}`).digest('hex').slice(0, 24);
+}
+
+async function fetchSortedEntries(prefix, limit, creds, markOwn = false) {
+  const page = await list({ prefix, limit, ...creds });
+  const items = (
+    await Promise.all(
+      page.blobs.map(async (blob) => {
+        try {
+          const res = await fetch(blob.url);
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (!data || typeof data.id !== 'string') return null;
+          return markOwn ? { ...data, isOwn: true } : data;
+        } catch {
+          return null;
+        }
+      })
+    )
+  )
+    .filter(Boolean)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+  return { items, hasMore: page.hasMore };
+}
+
 async function readStreamJson(stream) {
   const text = await new Response(stream).text();
   return JSON.parse(text);
@@ -177,51 +211,36 @@ export async function handleGuestbookGet(request, env = process.env) {
   }
 
   const url = new URL(request.url, 'http://localhost');
-  const limitParam = Number(url.searchParams.get('limit') || '24');
-  const limit = Number.isFinite(limitParam) ? Math.min(Math.max(limitParam, 1), 40) : 24;
-  const cursor = url.searchParams.get('cursor') || undefined;
+  const limitParam = Number(url.searchParams.get('limit') || String(MAX_MAIN_CARDS));
+  const mainLimit = Number.isFinite(limitParam)
+    ? Math.min(Math.max(limitParam, 1), MAX_MAIN_CARDS)
+    : MAX_MAIN_CARDS;
+  const ownerHash = resolveOwnerHash(
+    url.searchParams.get('owner') || request.headers.get('x-guestbook-owner')
+  );
 
-  const page = await list({
-    prefix: ENTRY_PREFIX,
-    limit,
-    cursor,
-    ...creds,
-  });
+  const [mainPage, personalPage] = await Promise.all([
+    fetchSortedEntries(ENTRY_PREFIX, mainLimit, creds, false),
+    ownerHash
+      ? fetchSortedEntries(`${PRIVATE_ENTRY_PREFIX}${ownerHash}/`, MAX_PRIVATE_CARDS, creds, true)
+      : Promise.resolve({ items: [], hasMore: false }),
+  ]);
 
-  // Fetch total count cleanly up to 500 keys when reading initial page
-  let totalCount = page.blobs.length;
-  if (!cursor) {
-    if (page.hasMore) {
-      const countScan = await list({ prefix: ENTRY_PREFIX, limit: 500, ...creds });
-      totalCount = countScan.blobs.length;
-    }
-  }
-
-  const entries = (
-    await Promise.all(
-      page.blobs.map(async (blob) => {
-        try {
-          const res = await fetch(blob.url);
-          if (!res.ok) return null;
-          const data = await res.json();
-          if (!data || typeof data.id !== 'string') return null;
-          return data;
-        } catch {
-          return null;
-        }
-      })
-    )
-  )
-    .filter(Boolean)
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  const mainEntries = mainPage.items.slice(0, MAX_MAIN_CARDS);
+  const personalEntries = personalPage.items;
+  const entries = [...personalEntries, ...mainEntries];
 
   return {
     status: 200,
     body: {
       entries,
-      totalCount,
-      hasMore: page.hasMore,
-      nextCursor: page.cursor || null,
+      mainEntries,
+      personalEntries,
+      mainCount: mainEntries.length,
+      personalCount: personalEntries.length,
+      totalCount: entries.length,
+      hasMore: false,
+      nextCursor: null,
     },
   };
 }
@@ -339,6 +358,10 @@ export async function handleGuestbookPost(request, env = process.env) {
     doodleUrl = doodleBlob.url;
   }
 
+  const ownerHash =
+    resolveOwnerHash(payload.ownerToken || request.headers.get('x-guestbook-owner')) ||
+    hashClientIp(request);
+
   const entry = {
     id: `${revTs}-${id}`,
     name,
@@ -349,7 +372,8 @@ export async function handleGuestbookPost(request, env = process.env) {
     createdAt: new Date(now).toISOString(),
   };
 
-  await put(`${ENTRY_PREFIX}${revTs}-${id}.json`, JSON.stringify(entry), {
+  // Store visitor-submitted doodles in a per-visitor private prefix so they remain visible only to their creator
+  await put(`${PRIVATE_ENTRY_PREFIX}${ownerHash}/${revTs}-${id}.json`, JSON.stringify(entry), {
     access: 'public',
     contentType: 'application/json',
     cacheControlMaxAge: 60 * 60 * 24 * 30,
@@ -359,6 +383,6 @@ export async function handleGuestbookPost(request, env = process.env) {
   return {
     status: 201,
     outcome: 'success',
-    body: { entry },
+    body: { entry: { ...entry, isOwn: true } },
   };
 }

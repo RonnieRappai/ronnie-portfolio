@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from '@phosphor-icons/react';
+import { SkeletonImg } from './SkeletonUI';
 
 /**
  * Horizontal Figma-style pixel tick ruler (0, 100, 200 ... 2800)
@@ -156,6 +157,127 @@ export function FolderTabStairIcon({ className = 'h-3.5 w-3.5' }) {
     <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
       <path d="M2 14V10H6V6H10V2H14V14H2Z" />
     </svg>
+  );
+}
+
+/**
+ * Playful chunky quotation mark illustration shared across Featured Works & Case Studies
+ */
+export function QuoteIllustration({ dark = false, closing = false, className = '' }) {
+  const fill = dark ? '#ECB22E' : '#FFFFFF';
+  const stroke = dark ? '#ECB22E' : '#111212';
+  return (
+    <svg
+      viewBox="0 0 36 30"
+      fill="none"
+      aria-hidden="true"
+      className={`${closing ? 'rotate-180' : ''} ${className}`}
+    >
+      <path
+        d="M14 4 C7 6, 3 12, 3 20 C3 25, 6 28, 10 28 C13.5 28, 16 25.5, 16 22 C16 18.5, 13.5 16, 10.5 16 C9 16, 8 16.5, 7.5 17 C8 12.5, 10.5 9.5, 15 8 L14 4 Z"
+        fill={fill}
+        stroke={stroke}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M32 4 C25 6, 21 12, 21 20 C21 25, 24 28, 28 28 C31.5 28, 34 25.5, 34 22 C34 18.5, 31.5 16, 28.5 16 C27 16, 26 16.5, 25.5 17 C26 12.5, 28.5 9.5, 33 8 L32 4 Z"
+        fill={fill}
+        stroke={stroke}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export const CASE_STUDY_BOX_HOVER =
+  'transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#111212]';
+export const CASE_STUDY_BOX_HOVER_SOFT =
+  'transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#111212]';
+
+/**
+ * Shared Case Study section heading (no blue underline)
+ */
+export function CaseStudyEditorialHeading({ num, eyebrow, title, subtitle }) {
+  return (
+    <div className="cs-reveal-heading mb-10 md:mb-12">
+      <div className="inline-flex items-center gap-2 font-mono text-[12px] md:text-[13px] font-semibold uppercase tracking-wider text-[#111212]">
+        <span className="inline-flex items-center justify-center border border-[#111212] bg-[#111212] px-2.5 py-1 leading-none text-[#36C5F0]">
+          {num}
+        </span>
+        <span>{eyebrow}</span>
+      </div>
+
+      <h2 className="cs-heading-line mt-4 font-editorial text-[32px] sm:text-[42px] lg:text-[52px] font-medium leading-[1.08] tracking-[-0.03em] text-[#111212]">
+        {title}
+      </h2>
+
+      {subtitle && (
+        <p className="mt-4 max-w-[780px] font-editorial text-[17px] md:text-[20px] leading-[1.55] text-[#454747]">
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Shared Case Study framed visual / 1:1 image container with fixed-size 16px corner handles
+ * (no corner-box scaling animation and no hover zoom on images) and black/white caption box
+ */
+export function CaseStudyShotFrame({
+  src,
+  alt,
+  children,
+  tag,
+  tagBg = '#111212',
+  tagText = '#FFFFFF',
+  borderColor = '#111212',
+  handleFill = '#FFFFFF',
+  caption,
+}) {
+  return (
+    <div>
+      <SelectionBox
+        color={borderColor}
+        strokeWidth={2}
+        handleFill={handleFill}
+        handleBorder="#111212"
+        handleSize={16}
+        className="w-full aspect-square bg-white overflow-visible"
+      >
+        <div className="absolute inset-0 overflow-hidden bg-white">
+          {tag && (
+            <span
+              className="absolute right-3 top-3 z-20 inline-flex items-center justify-center border border-[#111212] px-2.5 py-1.5 text-center font-mono text-[10.5px] lg:text-[11px] font-semibold uppercase leading-none tracking-tight"
+              style={{ backgroundColor: tagBg, color: tagText }}
+            >
+              {tag}
+            </span>
+          )}
+          <div className="cs-shot-media h-full w-full">
+            {children || (
+              <SkeletonImg
+                src={src}
+                alt={alt}
+                loading="lazy"
+                className="h-full w-full object-contain scale-[1.22]"
+              />
+            )}
+          </div>
+        </div>
+      </SelectionBox>
+      {caption && (
+        <div
+          className={`mt-4 border-2 border-[#111212] bg-[#111212] px-4 py-3 text-white shadow-[4px_4px_0_0_#36C5F0] ${CASE_STUDY_BOX_HOVER}`}
+        >
+          <p className="font-editorial text-[14.5px] md:text-[16px] leading-[1.45] text-white">
+            {caption}
+          </p>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -423,17 +545,32 @@ export function RuriPrimaryButton({
   onClick,
   type = 'button',
   disabled = false,
+  loading = false,
   launcher = false,
   label = 'DOWNLOAD RESUME',
   download = false,
+  external = false,
   className = '',
 }) {
+  const labelContent = (
+    <span className="inline-flex items-baseline">
+      <span>{label}</span>
+      {loading && (
+        <span aria-hidden="true" className="rr-loading-dots ml-0.5 inline-flex items-center">
+          <span>.</span>
+          <span>.</span>
+          <span>.</span>
+        </span>
+      )}
+    </span>
+  );
+
   const inner = (
     <>
       {/* Layer 1: Crisp White Label on Ink Base */}
       <span className="relative flex h-full flex-1 items-center justify-start px-3.5 sm:px-4 lg:px-5 pointer-events-none">
         <span className="font-mono text-[12px] sm:text-[13px] lg:text-[14px] font-medium uppercase tracking-[-0.01em] leading-none text-white whitespace-nowrap">
-          {label}
+          {labelContent}
         </span>
       </span>
 
@@ -459,7 +596,7 @@ export function RuriPrimaryButton({
           {/* Opposing-Translated Ink Label so text stays pixel-locked while curtain sweeps */}
           <span className="flex h-full w-full items-center justify-start px-3.5 sm:px-4 lg:px-5 -translate-x-full transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 motion-reduce:transition-none">
             <span className="font-mono text-[12px] sm:text-[13px] lg:text-[14px] font-medium uppercase tracking-[-0.01em] leading-none text-[#111212] whitespace-nowrap">
-              {label}
+              {labelContent}
             </span>
           </span>
         </span>
@@ -483,6 +620,7 @@ export function RuriPrimaryButton({
         type={type}
         onClick={onClick}
         disabled={disabled}
+        aria-busy={loading || undefined}
         data-launcher={launcher ? 'true' : undefined}
         data-cursor-invert="true"
         className={sharedClasses}
@@ -495,9 +633,9 @@ export function RuriPrimaryButton({
   return (
     <a
       href={href}
-      target={download ? '_blank' : undefined}
-      rel={download ? 'noreferrer' : undefined}
-      download={download || undefined}
+      target={download ? undefined : external ? '_blank' : undefined}
+      rel={external && !download ? 'noopener noreferrer' : undefined}
+      download={download === true ? 'Ronnie Rappai Resume.pdf' : download || undefined}
       data-cursor-invert="true"
       className={sharedClasses}
     >

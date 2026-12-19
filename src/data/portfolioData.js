@@ -20,22 +20,31 @@ import daily12 from '../assets/daily-ui/daily-12-enigma-about.jpg';
 import daily13 from '../assets/daily-ui/daily-13-enigma-hero.jpg';
 import daily14 from '../assets/daily-ui/daily-14-enigma-leaderboard.jpg';
 import daily15 from '../assets/daily-ui/daily-15-seedly-hero.jpg';
-import dkAuditExistingFlow from '../assets/desh-keyboard/audit-existing-flow.png';
-import dkAuditDualMic from '../assets/desh-keyboard/audit-dual-mic.png';
-import dkDec01Problem from '../assets/desh-keyboard/decision-01-problem.png';
-import dkDec01Solution from '../assets/desh-keyboard/decision-01-solution.png';
-import dkDec02Problem from '../assets/desh-keyboard/decision-02-problem.png';
-import dkDec02Solution from '../assets/desh-keyboard/decision-02-solution.png';
-import dkDec03Problem from '../assets/desh-keyboard/decision-03-problem.png';
-import dkDec03Solution from '../assets/desh-keyboard/decision-03-solution.png';
-import dkDec04Problem from '../assets/desh-keyboard/decision-04-problem.png';
-import dkDec04Solution from '../assets/desh-keyboard/decision-04-solution.png';
-import dkDesignEntry from '../assets/desh-keyboard/design-01-entry.png';
-import dkDesignGuided from '../assets/desh-keyboard/design-02-guided-typing.png';
-import dkDesignRepeat from '../assets/desh-keyboard/design-03-practice-repeat.png';
+import dkAuditExistingFlow from '../assets/desh-keyboard/audit-existing-flow.jpg';
+import dkAuditDualMic from '../assets/desh-keyboard/audit-dual-mic.jpg';
+import dkAuditInitialDesign from '../assets/desh-keyboard/audit-initial-design.jpg';
+import dkDec01Problem from '../assets/desh-keyboard/decision-01-problem.jpg';
+import dkDec01Solution from '../assets/desh-keyboard/decision-01-solution.jpg';
+import dkDec02Problem from '../assets/desh-keyboard/decision-02-problem.jpg';
+import dkDec02Solution from '../assets/desh-keyboard/decision-02-solution.jpg';
+import dkDec03Problem from '../assets/desh-keyboard/decision-03-problem.jpg';
+import dkDec03Solution from '../assets/desh-keyboard/design-02-guided-typing.jpg';
+import dkDec04Problem from '../assets/desh-keyboard/audit-existing-flow.jpg';
+import dkDec04Solution from '../assets/desh-keyboard/decision-04-solution.jpg';
+import dkDesignEntry from '../assets/desh-keyboard/design-01-entry.jpg';
+import dkDesignGuided from '../assets/desh-keyboard/design-02-guided-typing.jpg';
+import dkDesignRepeat from '../assets/desh-keyboard/design-03-practice-repeat.jpg';
+import samsInitialDesignImg from '../assets/samsgec/sams-initial-design.jpg';
+import samsPdfParserImg from '../assets/samsgec/sams-pdf-parser.jpg';
+import samsDirectorySyncImg from '../assets/samsgec/sams-directory-sync.jpg';
+import deshProjectCover from '../assets/desh-keyboard/desh-project-cover.jpg';
+import samsgecProjectCover from '../assets/samsgec/samsgec-project-cover.jpg';
 
 export const LINKS = {
-  resume: 'https://framerusercontent.com/assets/hSCTZOqrIFFY2JB7zOwmnoOPXw.pdf',
+  resume: '/Ronnie_Rappai_Resume.pdf',
+  resumeFilename: 'Ronnie Rappai Resume.pdf',
+  bookSession:
+    'mailto:ronnierappai.in@gmail.com?subject=Book%20a%201%3A1%20Session%20%E2%80%94%20Ronnie%20Rappai&body=Hi%20Ronnie%2C%0A%0AI%20visited%20your%20portfolio%20and%20would%20like%20to%20book%20a%201%3A1%20session%20with%20you.%0A%0ATopic%20%2F%20Preferred%20time%3A%20',
   linkedin: 'https://www.linkedin.com/in/ronnie-rappai-856768318',
   email: 'mailto:ronnierappai.in@gmail.com',
   phone: 'tel:+918921633742',
@@ -55,6 +64,8 @@ export const IMAGES = {
     'https://framerusercontent.com/images/bep0iLhId6LgrMlx7iG3ZnMRkA.jpg?width=342&height=377',
   workspaceDesk:
     'https://framerusercontent.com/images/oNCKKzNOnMqH7ZZZthVgeVzmuc.jpeg?width=1200&height=1200',
+  deshProjectCover,
+  samsgecProjectCover,
 };
 
 export const SKILLS_TICKER = [
@@ -533,7 +544,7 @@ export const DESH_KEYBOARD_DATA = {
   auditImages: {
     existingFlow: dkAuditExistingFlow,
     dualMic: dkAuditDualMic,
-    initialDesign: dkDec02Problem,
+    initialDesign: dkAuditInitialDesign,
     audioFix: dkDec02Solution,
   },
   problem: {
@@ -828,18 +839,26 @@ export const DESH_KEYBOARD_DATA = {
   firstAudit: [
     {
       tested: 'Understanding the entry screen',
+      issueLabel: 'ISSUE · BUTTONS TAPPED BEFORE READING',
+      isIssue: true,
       observed: 'Users interacted with action buttons before reading the instructional text.',
     },
     {
       tested: 'Understanding the instructions',
+      issueLabel: 'ISSUE · TEXT ALONE INSUFFICIENT',
+      isIssue: true,
       observed: 'Text alone was not sufficient for older family members to follow confidently.',
     },
     {
       tested: 'Discovering audio assistance',
+      issueLabel: 'ISSUE SOLVED · GUIDED BY AUDIO',
+      isIssue: false,
       observed: 'Once noticed and heard, users followed the guidance accurately.',
     },
     {
       tested: 'Completing the guided steps',
+      issueLabel: 'VALIDATED · INDEPENDENT COMPLETION',
+      isIssue: false,
       observed: 'Audio prompts helped testers act independently rather than asking at each screen.',
     },
   ],
@@ -959,6 +978,11 @@ export const DESH_KEYBOARD_DATA = {
 };
 
 export const SAMSGEC_DATA = {
+  designImages: {
+    initialDesign: samsInitialDesignImg,
+    pdfParser: samsPdfParserImg,
+    directorySync: samsDirectorySyncImg,
+  },
   overview: {
     type: 'Product Case Study',
     role: 'UX/UI Designer',

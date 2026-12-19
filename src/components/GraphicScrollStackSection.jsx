@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FileImage } from '@phosphor-icons/react';
 import { GRAPHIC_DESIGNS_GALLERY } from '../data/portfolioData';
 import { HandUnderline } from './NudgePrimitives';
+import { SkeletonImg } from './SkeletonUI';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -283,7 +284,7 @@ export default function GraphicScrollStackSection() {
                     <FileImage size={11} weight="fill" />
                     <span>{String(cardIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
                   </span>
-                  <img
+                  <SkeletonImg
                     src={poster.src}
                     alt={poster.title}
                     draggable={false}

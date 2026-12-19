@@ -13,29 +13,45 @@ import {
 
 export function DeshKeyboardVisual({ compact = false }) {
   return (
-    <div className="relative flex w-full h-full items-center justify-center gap-3 sm:gap-5 xl:gap-6 p-4 sm:p-6 lg:p-6 xl:p-8 bg-[#F1F2F3] text-[#111212] overflow-hidden">
+    <div
+      className={`relative flex w-full h-full items-center justify-center bg-[#F1F2F3] text-[#111212] overflow-hidden ${
+        compact
+          ? 'gap-3 sm:gap-4 p-3 pt-10 sm:p-5 sm:pt-11 lg:p-4 lg:pt-10'
+          : 'gap-3 sm:gap-5 xl:gap-6 p-4 sm:p-6 lg:p-6 xl:p-8'
+      }`}
+    >
       {/* Left Phone: Malayalam Optional Onboarding Choice */}
-      <div className="w-[195px] sm:w-[205px] lg:w-[192px] xl:w-[220px] shrink-0 rounded-[24px] border-2 border-[#111212] bg-white p-3.5 shadow-md -rotate-2 transition-transform duration-500 group-hover:rotate-0">
-        <div className="flex items-center justify-between font-mono text-[10px] text-[#767777] mb-3">
+      <div
+        className={`shrink-0 rounded-[22px] border-2 border-[#111212] bg-white shadow-md -rotate-2 transition-transform duration-500 group-hover:rotate-0 ${
+          compact
+            ? 'w-[178px] sm:w-[196px] lg:w-[178px] xl:w-[206px] p-3'
+            : 'w-[195px] sm:w-[205px] lg:w-[192px] xl:w-[220px] p-3.5'
+        }`}
+      >
+        <div className="flex items-center justify-between font-mono text-[10px] text-[#767777] mb-2">
           <span>STEP 02</span>
           <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#111212] bg-[#A4E5F8] text-[#111212]">
             <SpeakerHigh size={13} weight="bold" />
           </span>
         </div>
 
-        <div className="mx-auto my-3 flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#111212] bg-[#111212] text-white font-bold text-[18px]">
+        <div
+          className={`mx-auto flex items-center justify-center rounded-xl border-2 border-[#111212] bg-[#111212] text-white font-bold ${
+            compact ? 'my-2 h-9 w-9 text-[16px]' : 'my-3 h-11 w-11 text-[18px]'
+          }`}
+        >
           മ
         </div>
 
-        <p className="text-center text-[11px] font-semibold leading-snug text-[#111212]">
+        <p className="text-center text-[10.5px] sm:text-[11px] font-semibold leading-snug text-[#111212]">
           കീബോർഡ് ഉപയോഗിക്കാൻ സഹായം ആവശ്യമുണ്ടോ?
         </p>
 
-        <div className="mt-3 flex flex-col gap-2">
-          <div className="rounded-lg border-2 border-[#111212] bg-[#36C5F0] px-2.5 py-1.5 text-center text-[11px] font-bold text-[#111212]">
+        <div className="mt-2.5 flex flex-col gap-1.5">
+          <div className="rounded-lg border-2 border-[#111212] bg-[#36C5F0] px-2 py-1 text-center text-[10.5px] font-bold text-[#111212]">
             സഹായം വേണം
           </div>
-          <div className="rounded-lg border-2 border-[#111212] bg-white px-2.5 py-1.5 text-center text-[11px] font-semibold text-[#111212]">
+          <div className="rounded-lg border-2 border-[#111212] bg-white px-2 py-1 text-center text-[10.5px] font-semibold text-[#111212]">
             ഇപ്പോൾ വേണ്ട
           </div>
         </div>
@@ -44,8 +60,10 @@ export function DeshKeyboardVisual({ compact = false }) {
       {/* Right Phone: Step-by-Step Guided Typing + Voice Callout */}
       <div
         className={`${
-          compact ? 'hidden sm:block' : 'block'
-        } w-[195px] sm:w-[205px] lg:w-[192px] xl:w-[220px] shrink-0 rounded-[24px] border-2 border-[#111212] bg-[#111212] p-3.5 text-white shadow-md rotate-2 transition-transform duration-500 group-hover:rotate-0`}
+          compact
+            ? 'hidden sm:block md:hidden lg:block w-[178px] sm:w-[196px] lg:w-[178px] xl:w-[206px] p-3'
+            : 'block w-[195px] sm:w-[205px] lg:w-[192px] xl:w-[220px] p-3.5'
+        } shrink-0 rounded-[22px] border-2 border-[#111212] bg-[#111212] text-white shadow-md rotate-2 transition-transform duration-500 group-hover:rotate-0`}
       >
         <div className="flex items-center justify-between font-mono text-[10px] text-white/75 mb-2">
           <span>VOICE + AUDIO</span>
@@ -54,22 +72,22 @@ export function DeshKeyboardVisual({ compact = false }) {
           </span>
         </div>
 
-        <div className="rounded-xl border border-white/15 bg-[#1C1C1C] p-2.5 text-[11px] leading-relaxed text-white/95">
+        <div className="rounded-xl border border-white/15 bg-[#1C1C1C] p-2 text-[10.5px] leading-relaxed text-white/95">
           ഇനി <span className="font-mono text-[#36C5F0]">njan</span> എന്ന് ടൈപ്പ് ചെയ്യുക
         </div>
 
-        <div className="mt-2.5 flex items-center justify-between rounded-lg border border-[#111212] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#111212]">
+        <div className="mt-2 flex items-center justify-between rounded-lg border border-[#111212] bg-white px-2 py-1 text-[10.5px] font-medium text-[#111212]">
           <span>ഞാൻ</span>
           <span className="rounded bg-[#2FBC81] px-1.5 py-0.5 text-[9px] font-bold text-[#111212]">
             Send
           </span>
         </div>
 
-        <div className="mt-3 grid grid-cols-5 gap-1">
+        <div className="mt-2.5 grid grid-cols-5 gap-1">
           {['ഞ', 'ൻ', 'ക', 'മ', 'യ'].map((ch) => (
             <div
               key={ch}
-              className="rounded border border-white/20 bg-[#242323] py-1 text-center text-[11px] font-semibold"
+              className="rounded border border-white/20 bg-[#242323] py-1 text-center text-[10.5px] font-semibold"
             >
               {ch}
             </div>
@@ -82,7 +100,13 @@ export function DeshKeyboardVisual({ compact = false }) {
 
 export function SamsgecVisual({ compact = false }) {
   return (
-    <div className="relative flex flex-col justify-center gap-2.5 sm:gap-3.5 w-full h-full p-3 pt-10 sm:p-6 md:p-8 bg-[#1C1C1C] text-white overflow-hidden">
+    <div
+      className={`relative flex flex-col justify-center w-full h-full bg-[#1C1C1C] text-white overflow-hidden ${
+        compact
+          ? 'gap-2.5 p-3 pt-10 sm:p-5 sm:pt-11 lg:p-4 lg:pt-10'
+          : 'gap-2.5 sm:gap-3.5 p-3 pt-10 sm:p-6 md:p-8'
+      }`}
+    >
       {/* Top Window: KTU Result Admin Dashboard */}
       <div className="rounded-xl border-2 border-[#111212] bg-white p-3 sm:p-4 text-[#111212] shadow-md -rotate-1 transition-transform duration-500 group-hover:rotate-0">
         <div className="flex items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2 mb-2 sm:pb-2.5 sm:mb-3">
@@ -202,6 +226,153 @@ export function SamsEmailParserDiagram() {
       <div className="mt-6 flex items-center justify-center gap-2 text-[13px] text-[#454747]">
         <FilePdf size={16} className="text-[#E01E5A]" />
         <span>Also handles Lateral Entry (LET) prefix patterns (LPKD23CS)</span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * SAMSGEC Initial Design screen visual (PDF Page 5: Scheme, Semester, Month/Year & Upload PDF)
+ */
+export function SamsInitialDesignVisual() {
+  return (
+    <div className="flex h-full w-full flex-col justify-center bg-[#F1F2F3] p-4 sm:p-6 text-[#111212]">
+      <div className="rounded-xl border-2 border-[#111212] bg-white p-3.5 sm:p-4 shadow-sm">
+        <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-2.5 mb-3">
+          <div className="flex items-center gap-2">
+            <span className="rounded bg-[#111212] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+              sams<span className="text-[#36C5F0]">.</span>
+            </span>
+            <span className="font-mono text-[10px] text-[#767777]">KTU Result · Initial Admin Flow</span>
+          </div>
+          <span className="rounded bg-[#F5DDA1] border border-[#111212]/20 px-2 py-0.5 font-mono text-[9px] font-semibold">
+            MANUAL METADATA
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="space-y-2.5">
+            <div>
+              <p className="font-mono text-[9px] uppercase text-[#767777] mb-1">Scheme</p>
+              <div className="flex gap-1.5 font-mono text-[10px]">
+                <span className="rounded-full bg-[#111212] px-2.5 py-0.5 text-white">2019</span>
+                <span className="rounded-full border border-[#111212]/25 px-2.5 py-0.5">2024</span>
+                <span className="rounded-full border border-[#111212]/25 px-2 py-0.5">+</span>
+              </div>
+            </div>
+
+            <div>
+              <p className="font-mono text-[9px] uppercase text-[#767777] mb-1">Semester</p>
+              <div className="flex flex-wrap gap-1 font-mono text-[9px]">
+                {['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'].map((s, idx) => (
+                  <span
+                    key={s}
+                    className={`rounded-full px-1.5 py-0.5 ${
+                      idx === 0
+                        ? 'bg-[#111212] text-white'
+                        : 'border border-[#111212]/20 text-[#111212]'
+                    }`}
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded border border-[#E5E7EB] bg-[#F8F9FA] px-2.5 py-1.5 font-mono text-[10px] text-[#767777]">
+              Month, Year · September 21, 2026
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-lg border-2 border-dashed border-[#111212]/25 bg-[#F8F9FA] p-3 text-center">
+            <div className="flex flex-col items-center my-auto">
+              <CloudArrowUp size={20} weight="bold" className="text-[#36C5F0]" />
+              <span className="mt-1 text-[11px] font-semibold">Click to Upload PDF</span>
+              <span className="font-mono text-[8.5px] text-[#767777]">Supports University Result PDF</span>
+            </div>
+            <div className="mt-2.5 rounded bg-[#111212] py-1 font-mono text-[10px] text-white">
+              Upload
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-3 rounded border border-[#E5E7EB] bg-[#F8F9FA] p-2.5 font-mono text-[9.5px] flex items-center justify-between text-[#454747]">
+          <span>History: S3 Sep 2025 · 2019 Scheme</span>
+          <span className="text-[#111212] font-semibold">Edit · View · Delete</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * SAMSGEC Directory Sync & Batch Auto-Creation screen visual (PDF Page 8)
+ */
+export function SamsDirectorySyncVisual() {
+  return (
+    <div className="flex h-full w-full flex-col justify-center bg-[#1C1C1C] p-4 sm:p-6 text-white">
+      <div className="rounded-xl border-2 border-[#111212] bg-white p-3.5 sm:p-4 text-[#111212] shadow-sm">
+        <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-2 mb-3">
+          <div className="flex items-center gap-2">
+            <span className="rounded bg-[#111212] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+              sams<span className="text-[#36C5F0]">.</span>
+            </span>
+            <span className="font-mono text-[10px] text-[#767777]">Directory Sync</span>
+          </div>
+          <span className="rounded bg-[#A4E5F8] border border-[#111212]/20 px-2 py-0.5 font-mono text-[9px] font-bold">
+            PREFIX ENGINE
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 font-mono mb-3">
+          <div className="rounded border border-[#E5E7EB] bg-[#F8F9FA] p-2">
+            <span className="block text-[8px] text-[#767777]">SYNCED</span>
+            <strong className="text-[14px]">1,253</strong>
+          </div>
+          <div className="rounded border border-[#E5E7EB] bg-[#F8F9FA] p-2">
+            <span className="block text-[8px] text-[#767777]">BATCHES</span>
+            <strong className="text-[14px]">18</strong>
+          </div>
+          <div className="rounded border border-[#E5E7EB] bg-[#F8F9FA] p-2">
+            <span className="block text-[8px] text-[#767777]">PREFIXES</span>
+            <strong className="text-[14px] text-[#1C6B43]">36 / 36</strong>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#111212] bg-[#111212] p-3 text-white mb-3">
+          <p className="font-mono text-[9px] uppercase text-[#36C5F0]">
+            Automated Prefix Sync Engine
+          </p>
+          <p className="mt-1 font-mono text-[10px] text-white/80">
+            Regular: <span className="text-[#ECB22E]">PKD23CS</span> · Lateral Entry:{' '}
+            <span className="text-[#A1DFC5]">LPKD23CS</span>
+          </p>
+          <div className="mt-2.5 flex items-center gap-2 font-mono text-[9.5px]">
+            <span className="rounded border border-white/25 px-2.5 py-1 text-white/90">
+              Academic Year
+            </span>
+            <span className="rounded bg-[#36C5F0] px-2.5 py-1 font-bold text-[#111212]">
+              Sync Directory
+            </span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-1.5 font-mono text-[9.5px]">
+          {[
+            ['CE 2023', '71 Students'],
+            ['CSE 2023', '68 Students'],
+            ['ECE 2023', '69 Students'],
+            ['EEE 2023', '70 Students'],
+          ].map(([batch, count]) => (
+            <div
+              key={batch}
+              className="flex items-center justify-between rounded border border-[#E5E7EB] bg-[#F8F9FA] px-2 py-1"
+            >
+              <span className="font-semibold">{batch}</span>
+              <span className="text-[#767777]">{count}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -6,8 +6,8 @@ import { ArrowUpRight } from '@phosphor-icons/react';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import { FolderCard, FolderBadge } from '../components/NudgePrimitives';
-import { DeshKeyboardVisual, SamsgecVisual } from '../components/CaseStudyMockups';
-import { CASE_STUDIES } from '../data/portfolioData';
+import { SkeletonImg } from '../components/SkeletonUI';
+import { CASE_STUDIES, IMAGES } from '../data/portfolioData';
 
 export default function WorkPage() {
   const pageRef = useRef(null);
@@ -40,12 +40,26 @@ export default function WorkPage() {
     {
       ...CASE_STUDIES[0],
       tab: 'FREELANCE · UX AUDIT',
-      renderPreview: () => <DeshKeyboardVisual compact />,
+      renderPreview: () => (
+        <SkeletonImg
+          src={IMAGES.deshProjectCover}
+          alt="Desh Keyboard onboarding preview on smartphone"
+          loading="eager"
+          className="h-full w-full object-cover object-[45%_42%] scale-[1.14]"
+        />
+      ),
     },
     {
       ...CASE_STUDIES[1],
       tab: 'PRODUCT UX · WEB APP',
-      renderPreview: () => <SamsgecVisual />,
+      renderPreview: () => (
+        <SkeletonImg
+          src={IMAGES.samsgecProjectCover}
+          alt="Samsgec KTU Result parser preview on laptop"
+          loading="eager"
+          className="h-full w-full object-cover object-[48%_46%] scale-[1.14]"
+        />
+      ),
     },
   ];
 

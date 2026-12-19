@@ -19,6 +19,7 @@ import SiteFooter from '../components/SiteFooter';
 import GraphicScrollStackSection from '../components/GraphicScrollStackSection';
 import DailyUiVelocitySection from '../components/DailyUiVelocitySection';
 import GuestbookSection from '../components/GuestbookSection';
+import { HomeSectionSkeleton, SkeletonImg } from '../components/SkeletonUI';
 import {
   YellowTopLeftHand,
   GreenTopRightHand,
@@ -37,8 +38,8 @@ import {
   MagentaHourglassIcon,
   ViewProjectLink,
   RuriPrimaryButton,
+  QuoteIllustration,
 } from '../components/NudgePrimitives';
-import { DeshKeyboardVisual, SamsgecVisual } from '../components/CaseStudyMockups';
 import {
   RESUME_EXPERIENCES,
   IMAGES,
@@ -75,7 +76,15 @@ const FEATURED_FOLDERS = [
     to: '/work/desh-keyboard',
     tags: ['ACCESSIBILITY', 'ONBOARDING'],
     darkCard: false,
-    renderMedia: () => <DeshKeyboardVisual compact />,
+    renderMedia: () => (
+      <SkeletonImg
+        src={IMAGES.deshProjectCover}
+        alt="Desh Keyboard Malayalam onboarding screen on smartphone"
+        loading="eager"
+        decoding="sync"
+        className="h-full w-full object-cover object-[45%_42%] scale-[1.14]"
+      />
+    ),
   },
   {
     tabLabel: 'PROJECT 02',
@@ -92,7 +101,15 @@ const FEATURED_FOLDERS = [
     to: '/work/samsgec',
     tags: ['SYSTEMS UX', 'AUTOMATION'],
     darkCard: true,
-    renderMedia: () => <SamsgecVisual />,
+    renderMedia: () => (
+      <SkeletonImg
+        src={IMAGES.samsgecProjectCover}
+        alt="Samsgec KTU Result parser interface on laptop"
+        loading="eager"
+        decoding="sync"
+        className="h-full w-full object-cover object-[48%_46%] scale-[1.14]"
+      />
+    ),
   },
 ];
 
@@ -126,34 +143,6 @@ const HONOR_CARDS = [
     icon: Certificate,
   },
 ];
-
-function QuoteIllustration({ dark = false, closing = false, className = '' }) {
-  const fill = dark ? '#ECB22E' : '#FFFFFF';
-  const stroke = dark ? '#ECB22E' : '#111212';
-  return (
-    <svg
-      viewBox="0 0 36 30"
-      fill="none"
-      aria-hidden="true"
-      className={`${closing ? 'rotate-180' : ''} ${className}`}
-    >
-      <path
-        d="M14 4 C7 6, 3 12, 3 20 C3 25, 6 28, 10 28 C13.5 28, 16 25.5, 16 22 C16 18.5, 13.5 16, 10.5 16 C9 16, 8 16.5, 7.5 17 C8 12.5, 10.5 9.5, 15 8 L14 4 Z"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M32 4 C25 6, 21 12, 21 20 C21 25, 24 28, 28 28 C31.5 28, 34 25.5, 34 22 C34 18.5, 31.5 16, 28.5 16 C27 16, 26 16.5, 25.5 17 C26 12.5, 28.5 9.5, 33 8 L32 4 Z"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 export default function HomePage() {
   const { introDone, assetsLoaded, assetProgress } = useTheme();
@@ -731,10 +720,17 @@ export default function HomePage() {
                       pulseTarget(e.currentTarget);
                       setRoleIsProduct((prev) => !prev);
                     }}
-                    className="hero-sticker-pop hero-shake-green absolute -left-8 sm:-left-16 -top-8 sm:-top-7 z-20 -rotate-[10deg] sm:-rotate-[12deg] cursor-pointer bg-[#A1DFC5] px-3 sm:px-4 py-1 sm:py-1.5 font-editorial text-[11px] sm:text-[13px] font-medium text-[#111212] sticky-note-shadow whitespace-nowrap transition-all duration-300 hover:scale-110 hover:!rotate-0 hover:shadow-lg"
+                    className={`hero-sticker-pop hero-shake-green absolute -left-8 sm:-left-16 -top-8 sm:-top-7 z-20 -rotate-[10deg] sm:-rotate-[12deg] cursor-pointer px-3 sm:px-4 py-1 sm:py-1.5 font-editorial text-[11px] sm:text-[13px] font-medium text-[#111212] sticky-note-shadow whitespace-nowrap transition-all duration-300 hover:scale-110 hover:!rotate-0 hover:shadow-lg ${
+                      roleIsProduct ? 'bg-[#A4E5F8]' : 'bg-[#A1DFC5]'
+                    }`}
                   >
-                    <span ref={roleLabelRef} className="inline-block">
-                      {roleIsProduct ? 'Product Designer' : 'UX/UI Designer'}
+                    <span className="inline-grid place-items-center">
+                      <span aria-hidden="true" className="col-start-1 row-start-1 invisible select-none">
+                        Product Designer
+                      </span>
+                      <span ref={roleLabelRef} className="col-start-1 row-start-1 inline-block text-center">
+                        {roleIsProduct ? 'Product Designer' : 'UX/UI Designer'}
+                      </span>
                     </span>
                   </button>
 
@@ -793,7 +789,7 @@ export default function HomePage() {
                 <RuriPrimaryButton
                   href={LINKS.resume}
                   label="DOWNLOAD RESUME"
-                  download
+                  download={LINKS.resumeFilename}
                 />
               </div>
             </div>
@@ -867,7 +863,7 @@ export default function HomePage() {
                   className="w-[186px] bg-white p-2 border-2 border-[#111212] shadow-[6px_6px_0_0_#111212] -rotate-[9deg] transition-transform duration-300 hover:rotate-0 hover:scale-[1.03]"
                 >
                   <div className="h-[196px] w-full overflow-hidden bg-[#F1F2F3] border border-[#111212]/15">
-                    <img
+                    <SkeletonImg
                       src={IMAGES.heroPortrait}
                       alt="Ronnie Rappai"
                       loading="eager"
@@ -921,7 +917,7 @@ export default function HomePage() {
                   className="w-[172px] bg-white p-2 border-2 border-[#111212] shadow-[5px_5px_0_0_#111212] -rotate-[4deg] transition-transform duration-300 active:scale-[0.98]"
                 >
                   <div className="h-[180px] w-full overflow-hidden bg-[#F1F2F3] border border-[#111212]/15">
-                    <img
+                    <SkeletonImg
                       src={IMAGES.heroPortrait}
                       alt="Ronnie Rappai"
                       loading="eager"
@@ -1055,7 +1051,7 @@ export default function HomePage() {
             {FEATURED_FOLDERS.map((project, idx) => (
               <div
                 key={project.tabLabel}
-                className="sticky top-[96px]"
+                className="sticky top-[74px] sm:top-[78px]"
                 style={{ zIndex: 10 + idx }}
               >
                 <div
@@ -1073,43 +1069,43 @@ export default function HomePage() {
                       bgColor={project.bgColor}
                       textColor={project.textColor}
                     >
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 p-5 sm:p-6 md:p-9 items-stretch">
-                        <div className="lg:col-span-5 flex flex-col justify-between min-h-0">
+                      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 p-5 sm:p-6 md:p-7 lg:py-10 lg:px-9 md:min-h-[440px] lg:min-h-[520px] items-stretch">
+                        <div className="md:col-span-6 h-full flex flex-col justify-between gap-5 min-h-0">
                           <div>
-                            <div className="flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[-0.02em] opacity-85">
+                            <div className="flex items-center gap-2 font-mono text-[11px] sm:text-[12px] font-medium uppercase tracking-[-0.02em] opacity-85">
                               <span
-                                className="h-2.5 w-2.5 rounded-full"
+                                className="h-2.5 w-2.5 rounded-full shrink-0"
                                 style={{ backgroundColor: project.textColor }}
                               />
                               <span>{project.date}</span>
                             </div>
 
-                            <h3 className="mt-3 sm:mt-4 font-editorial text-[clamp(1.85rem,3.4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.03em]">
+                            <h3 className="mt-2.5 sm:mt-3 font-editorial text-[clamp(1.6rem,2.65vw,2.65rem)] font-medium leading-[1.06] tracking-[-0.03em]">
                               {project.title}
                             </h3>
 
-                            <div className="mt-3 sm:mt-4 max-w-[440px] flex items-start gap-2.5">
+                            <div className="mt-4 sm:mt-5 w-full max-w-[560px] flex items-start gap-2.5 sm:gap-3">
                               <QuoteIllustration
                                 dark={project.darkCard}
-                                className="mt-1 h-5 w-6 sm:h-6 sm:w-7 shrink-0"
+                                className="mt-0.5 h-8 w-9 sm:h-9 sm:w-10 lg:h-10 lg:w-11 shrink-0"
                               />
 
-                              <p className="font-editorial text-[16px] sm:text-[19px] md:text-[23px] lg:text-[24px] xl:text-[27px] font-medium leading-[1.25] tracking-[-0.02em] opacity-95">
+                              <p className="font-editorial text-[22px] sm:text-[24px] md:text-[24px] lg:text-[30px] xl:text-[33px] font-semibold leading-[1.18] tracking-[-0.025em]">
                                 {project.hook}
                                 <QuoteIllustration
                                   dark={project.darkCard}
                                   closing
-                                  className="inline-block ml-2 -mb-0.5 h-5 w-6 sm:h-6 sm:w-7 align-baseline"
+                                  className="inline-block ml-2 -mb-1 h-8 w-9 sm:h-9 sm:w-10 lg:h-10 lg:w-11 align-baseline"
                                 />
                               </p>
                             </div>
 
-                            <div className="mt-4 sm:mt-6">
+                            <div className="mt-5 sm:mt-6">
                               <ViewProjectLink asLabel light={project.darkCard} />
                             </div>
                           </div>
 
-                          <div className="mt-4 sm:mt-6 flex flex-wrap gap-2">
+                          <div className="flex flex-wrap gap-2 sm:gap-2.5 pt-2">
                             {project.tags.map((tag) => (
                               <FolderBadge
                                 key={tag}
@@ -1121,14 +1117,14 @@ export default function HomePage() {
                           </div>
                         </div>
 
-                        <div className="lg:col-span-7 flex items-center p-1 sm:p-1.5 min-h-0">
+                        <div className="md:col-span-6 h-full flex items-center justify-center p-1.5 sm:p-2 min-h-0">
                           <SelectionBox
                             color={project.selectionColor}
                             strokeWidth={2}
                             handleFill={project.handleFill}
                             handleBorder={project.handleBorder}
-                            handleSize={18}
-                            className="w-full aspect-square sm:aspect-[4/3] lg:aspect-[6/5] overflow-visible transition-transform duration-300 group-hover:scale-[1.01]"
+                            handleSize={16}
+                            className="w-full aspect-square sm:aspect-[6/5] md:aspect-auto md:h-[clamp(330px,46vh,420px)] lg:h-[clamp(390px,54vh,500px)] overflow-visible transition-transform duration-300 group-hover:scale-[1.01]"
                           >
                             <div className="absolute inset-0 overflow-hidden">
                               <div
@@ -1155,23 +1151,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ==================== 4. POST-PROJECTS CONTENT GATE (BLOCKS BLANK SCROLL UNTIL LOADED) ==================== */}
+        {/* ==================== 4. POST-PROJECTS CONTENT GATE (SKELETON UI UNTIL LOADED) ==================== */}
         {!assetsLoaded ? (
-          <section className="mx-auto max-w-[1260px] px-4 py-16 md:px-8 flex justify-center">
-            <SelectionBox
-              color="#36C5F0"
-              strokeWidth={2}
-              handleFill="#36C5F0"
-              handleBorder="#111212"
-              handleSize={10}
-              className="bg-white/95 px-8 py-6 text-center"
-            >
-              <div className="inline-flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-tight text-[#111212]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#36C5F0] animate-pulse" />
-                <span>LOADING EXPERIENCE &amp; VISUAL GALLERIES · {assetProgress}%</span>
-              </div>
-            </SelectionBox>
-          </section>
+          <HomeSectionSkeleton progress={assetProgress} />
         ) : (
           <>
             {/* ==================== 4. INTERACTIVE EXPERIENCE SECTION (HOVER OPENS · 3 COMPANIES) ==================== */}
@@ -1240,8 +1222,8 @@ export default function HomePage() {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 grid-flow-dense gap-6 items-stretch">
-              {/* Role Cards: Desktop hover previews detail; Mobile strictly click-only toggles inline drawer */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Role Cards: Fixed non-shifting left stack on Desktop; Mobile strictly click-only toggles inline drawer */}
               <div className="lg:col-span-5 flex flex-col gap-3.5">
                 {RESUME_EXPERIENCES.map((item, idx) => {
                   const isActiveDesktop = item.id === activeExp.id;
@@ -1253,7 +1235,8 @@ export default function HomePage() {
                       onMouseEnter={() => {
                         if (
                           window.innerWidth >= 1024 &&
-                          window.matchMedia('(hover: hover) and (pointer: fine)').matches
+                          window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+                          activeExpId !== item.id
                         ) {
                           setActiveExpId(item.id);
                         }
@@ -1268,9 +1251,9 @@ export default function HomePage() {
                           setMobileOpenExpId((prev) => (prev === item.id ? null : item.id));
                         }}
                         style={{ backgroundColor: item.bg }}
-                        className={`text-left p-4 sm:p-5 border-2 transition-colors duration-200 active:scale-[0.99] ${
+                        className={`text-left p-4 sm:p-5 border-2 transition-colors duration-200 lg:active:scale-100 active:scale-[0.99] ${
                           isActiveDesktop || isOpenMobile
-                            ? 'border-[#111212] shadow-md'
+                            ? 'border-[#111212] shadow-md opacity-100'
                             : 'border-transparent lg:opacity-80 lg:hover:opacity-100 lg:hover:border-[#111212]/40'
                         }`}
                       >
@@ -1338,10 +1321,10 @@ export default function HomePage() {
                 })}
               </div>
 
-              {/* Desktop Right Active Role Detail Stage — fixed min-h prevents vertical height jumps during hover */}
+              {/* Desktop Right Active Role Detail Stage — generous min-h shows full content without scrollbars or shifting left cards */}
               <div
                 ref={expStageRef}
-                className="hidden lg:flex lg:col-span-7 lg:min-h-[460px] flex-col justify-between border-2 border-[#111212] bg-[#F1F2F3]/60 p-8"
+                className="hidden lg:flex lg:col-span-7 lg:min-h-[540px] flex-col justify-between border-2 border-[#111212] bg-[#F1F2F3]/60 p-8"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1395,11 +1378,10 @@ export default function HomePage() {
 
                   <a
                     href={LINKS.resume}
-                    target="_blank"
-                    rel="noreferrer"
+                    download={LINKS.resumeFilename}
                     className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium uppercase text-[#111212] border-b border-[#111212] pb-0.5 hover:text-[#E01E5A] hover:border-[#E01E5A]"
                   >
-                    <span>VIEW FULL RESUME</span>
+                    <span>DOWNLOAD RESUME</span>
                     <ArrowUpRight size={13} weight="bold" />
                   </a>
                 </div>
