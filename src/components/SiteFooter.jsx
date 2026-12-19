@@ -98,9 +98,9 @@ export default function SiteFooter() {
           {/* Left 2 Nav Columns */}
           <div className="lg:col-span-6 grid grid-cols-2 gap-8 max-w-[440px]">
             <div>
-              <h3 className="font-editorial text-[22px] font-semibold tracking-[-0.02em] text-white mb-4">
+              <p className="font-editorial text-[22px] font-semibold tracking-[-0.02em] text-white mb-4">
                 Navigation
-              </h3>
+              </p>
               <ul className="space-y-2.5 font-editorial text-[16px] text-white/80">
                 <li>
                   <Link to="/" className="hover:text-[#36C5F0] hover:underline">
@@ -131,9 +131,9 @@ export default function SiteFooter() {
             </div>
 
             <div>
-              <h3 className="font-editorial text-[22px] font-semibold tracking-[-0.02em] text-white mb-4">
+              <p className="font-editorial text-[22px] font-semibold tracking-[-0.02em] text-white mb-4">
                 Connect
-              </h3>
+              </p>
               <ul className="space-y-2.5 font-editorial text-[16px] text-white/80">
                 <li>
                   <a

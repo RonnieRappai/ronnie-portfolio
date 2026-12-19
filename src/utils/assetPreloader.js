@@ -63,8 +63,8 @@ export function startPortfolioAssetPreload() {
           resolve();
         };
 
-        // Generous per-image cap so slow networks wait properly without permanent lock
-        const perImageGuard = setTimeout(finish, 18000);
+        // Bound per-image preload wait so slow networks or search crawlers never stall section mounting
+        const perImageGuard = setTimeout(finish, 3200);
 
         const loadAttempt = (attemptSrc) => {
           const img = new Image();
@@ -107,7 +107,9 @@ export function startPortfolioAssetPreload() {
       ? document.fonts.ready.catch(() => {})
       : Promise.resolve();
 
-  Promise.all([...imgPromises, fontsReady]).then(() => {
+  const maxPreloadGate = new Promise((resolve) => setTimeout(resolve, 3500));
+
+  Promise.race([Promise.all([...imgPromises, fontsReady]), maxPreloadGate]).then(() => {
     completed = true;
     currentPct = 100;
     notify();

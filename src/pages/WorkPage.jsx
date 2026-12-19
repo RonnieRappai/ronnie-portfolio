@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react';
 import { ArrowUpRight } from '@phosphor-icons/react';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
+import SeoHead from '../components/SeoHead';
 import { FolderCard, FolderBadge } from '../components/NudgePrimitives';
 import { SkeletonImg } from '../components/SkeletonUI';
 import { CASE_STUDIES, IMAGES } from '../data/portfolioData';
@@ -65,6 +66,16 @@ export default function WorkPage() {
 
   return (
     <div ref={pageRef} className="min-h-screen bg-white text-[#111212]">
+      <SeoHead
+        title="Case Studies — UX/UI & Product Design Portfolio by Ronnie Rappai"
+        description="Explore UX/UI and Digital Product Design case studies by Ronnie Rappai, including the Desh Keyboard UX audit and Samsgec academic automation platform."
+        path="/work"
+        pageType="CollectionPage"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Case Studies', path: '/work' },
+        ]}
+      />
       <SiteHeader />
 
       <main className="overflow-x-clip w-full max-w-full nudge-grid-canvas pt-12 pb-20">
@@ -72,6 +83,10 @@ export default function WorkPage() {
           <div className="cs-index-reveal mb-12 md:mb-16">
             <h1 className="font-display text-[clamp(3rem,8.2vw,6.8rem)] font-bold uppercase leading-[0.88] tracking-[-0.02em] text-[#111212]">
               CASE STUDIES
+              <span className="sr-only">
+                {' '}
+                — UX/UI &amp; Product Design Portfolio by Ronnie Rappai
+              </span>
             </h1>
             <p className="mt-4 max-w-2xl font-editorial text-[18px] text-[#454747]">
               Deep-dive usability audits, accessible onboarding, and product workflow

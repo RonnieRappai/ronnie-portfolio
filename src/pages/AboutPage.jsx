@@ -13,6 +13,7 @@ import {
 } from '@phosphor-icons/react';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
+import SeoHead from '../components/SeoHead';
 import { SkeletonImg } from '../components/SkeletonUI';
 import {
   SelectionBox,
@@ -243,6 +244,16 @@ export default function AboutPage() {
 
   return (
     <div ref={pageRef} className="min-h-screen bg-white text-[#111212]">
+      <SeoHead
+        title="About Ronnie Rappai — UX/UI & Product Designer in Kerala, India"
+        description="About Ronnie Rappai, 4th-year B.Tech CS student at GEC Palakkad and UX/UI & Product Designer in Kerala, India. Experience at Desh Keyboard, TinkerHub, µLearn, and Whitespace."
+        path="/about"
+        pageType="ProfilePage"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ]}
+      />
       <SiteHeader />
 
       <main className="overflow-x-hidden w-full max-w-full nudge-grid-canvas relative pt-10 sm:pt-14 pb-24">
@@ -285,6 +296,10 @@ export default function AboutPage() {
             <HandUnderline className="about-hero-underline mt-1 mb-4 w-32 h-3 text-[#111212]" />
             <h1 className="about-hero-title font-display whitespace-nowrap text-[clamp(2.85rem,9vw,7.4rem)] font-normal uppercase leading-[0.88] tracking-[0.04em] text-[#111212]">
               ABOUT ME
+              <span className="sr-only">
+                {' '}
+                — Ronnie Rappai, UX/UI Designer &amp; Product Designer in Kerala, India
+              </span>
             </h1>
           </header>
 
@@ -357,7 +372,9 @@ export default function AboutPage() {
                       <div className="h-[196px] w-full overflow-hidden bg-[#F1F2F3] border border-[#111212]/15">
                         <SkeletonImg
                           src={IMAGES.heroPortrait}
-                          alt="Ronnie Rappai"
+                          alt="Ronnie Rappai, UX/UI Designer and Product Designer in Kerala, India"
+                          width={186}
+                          height={196}
                           loading="eager"
                           decoding="sync"
                           className="h-full w-full object-cover"

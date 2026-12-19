@@ -13,6 +13,7 @@ import {
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import ScrubParagraph from '../components/ScrubParagraph';
+import SeoHead from '../components/SeoHead';
 import {
   SelectionBox,
   FolderBadge,
@@ -146,6 +147,22 @@ export default function SamsgecPage() {
 
   return (
     <div ref={pageRef} className="min-h-screen bg-white text-[#111212]">
+      <SeoHead
+        title="Samsgec KTU Result & Directory Automation UX Case Study — Ronnie Rappai"
+        description="Digital Product Design case study by Ronnie Rappai streamlining KTU semester result publishing with automated PDF parsing and prefix-based student directory sync."
+        path="/work/samsgec"
+        type="article"
+        article={{
+          headline: 'Samsgec — Automated KTU Result Publishing & Student Directory UX',
+          keywords:
+            'Samsgec UX case study, Ronnie Rappai, Product Designer India, PDF parser workflow, student portal UX',
+        }}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Case Studies', path: '/work' },
+          { name: 'Samsgec', path: '/work/samsgec' },
+        ]}
+      />
       <SiteHeader />
 
       <main className="overflow-x-clip w-full max-w-full nudge-grid-canvas pt-10 pb-20">
@@ -169,6 +186,10 @@ export default function SamsgecPage() {
 
               <h1 className="mt-4 font-display text-[clamp(2.8rem,7vw,5.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.02em] text-[#111212]">
                 SAMSGEC
+                <span className="sr-only">
+                  {' '}
+                  — KTU Result &amp; Student Directory Automation UX Case Study by Ronnie Rappai
+                </span>
               </h1>
 
               <p className="mt-6 max-w-[640px] font-editorial text-[22px] sm:text-[26px] lg:text-[30px] font-medium leading-[1.25] tracking-[-0.02em] text-[#111212]">

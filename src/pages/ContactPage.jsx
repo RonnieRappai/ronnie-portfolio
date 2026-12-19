@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import InteractiveStickerStage from '../components/InteractiveStickerStage';
+import SeoHead from '../components/SeoHead';
 import { useTheme } from '../components/ThemeContext';
 import { RuriPrimaryButton } from '../components/NudgePrimitives';
 import { CONTACT_INFO, LINKS } from '../data/portfolioData';
@@ -39,6 +40,16 @@ export default function ContactPage() {
 
   return (
     <div ref={pageRef} className="min-h-screen bg-white text-[#111212]">
+      <SeoHead
+        title="Contact Ronnie Rappai — Book a 1:1 UX/UI Design Session"
+        description="Connect with Ronnie Rappai, UX/UI Designer and Product Designer in Kerala, India. Book a 1:1 UX session or reach out for product design roles and UX audits."
+        path="/contact"
+        pageType="ContactPage"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ]}
+      />
       <SiteHeader />
 
       <main className="overflow-x-clip w-full max-w-full nudge-grid-canvas bg-white text-[#111212]">
@@ -49,6 +60,8 @@ export default function ContactPage() {
               wordmark="LETS CONNECT"
               dark={false}
               variant="contact"
+              asHeading
+              srSubtitle=" — Contact Ronnie Rappai, UX/UI Designer and Product Designer in Kerala, India"
               className="my-4 md:my-6"
             />
           </div>

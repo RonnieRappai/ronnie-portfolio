@@ -16,6 +16,7 @@ import {
 import IntroSplash from '../components/IntroSplash';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
+import SeoHead from '../components/SeoHead';
 import GraphicScrollStackSection from '../components/GraphicScrollStackSection';
 import DailyUiVelocitySection from '../components/DailyUiVelocitySection';
 import GuestbookSection from '../components/GuestbookSection';
@@ -678,6 +679,12 @@ export default function HomePage() {
 
   return (
     <div ref={pageRef} className="min-h-screen bg-white text-[#111212]">
+      <SeoHead
+        title="Ronnie Rappai — UX/UI Designer & Product Designer | Kerala, India"
+        description="UX Design Portfolio of Ronnie Rappai, UX/UI Designer and Product Designer in Kerala, India. Featuring Desh Keyboard UX audit, Samsgec product automation, and UI craft."
+        path="/"
+        pageType="ProfilePage"
+      />
       <IntroSplash />
       <SiteHeader />
 
@@ -751,14 +758,19 @@ export default function HomePage() {
                     className="bg-white/65 px-5 sm:px-10 py-3 sm:py-4 transition-all duration-300 hover:bg-[#A4E5F8]/20 hover:scale-[1.015]"
                   >
                     <h1 className="font-display whitespace-nowrap text-center text-[clamp(3.15rem,10.8vw,8.4rem)] font-normal uppercase leading-[0.88] text-[#111212]">
-                      {RONNIE_CHARS.map((item, idx) => (
-                        <span
-                          key={idx}
-                          className={`hero-char inline-block transition-transform duration-200 hover:-translate-y-1.5 hover:text-[#ff4400] ${item.space}`}
-                        >
-                          {item.ch}
-                        </span>
-                      ))}
+                      <span aria-hidden="true">
+                        {RONNIE_CHARS.map((item, idx) => (
+                          <span
+                            key={idx}
+                            className={`hero-char inline-block transition-transform duration-200 hover:-translate-y-1.5 hover:text-[#ff4400] ${item.space}`}
+                          >
+                            {item.ch}
+                          </span>
+                        ))}
+                      </span>
+                      <span className="sr-only">
+                        Ronnie Rappai — UX/UI Designer &amp; Product Designer in Kerala, India
+                      </span>
                     </h1>
                   </SelectionBox>
                 </div>
@@ -865,7 +877,10 @@ export default function HomePage() {
                   <div className="h-[196px] w-full overflow-hidden bg-[#F1F2F3] border border-[#111212]/15">
                     <SkeletonImg
                       src={IMAGES.heroPortrait}
-                      alt="Ronnie Rappai"
+                      alt="Ronnie Rappai, UX/UI Designer and Product Designer from Kerala, India"
+                      width={186}
+                      height={196}
+                      fetchPriority="high"
                       loading="eager"
                       decoding="sync"
                       className="h-full w-full object-cover"
@@ -919,7 +934,10 @@ export default function HomePage() {
                   <div className="h-[180px] w-full overflow-hidden bg-[#F1F2F3] border border-[#111212]/15">
                     <SkeletonImg
                       src={IMAGES.heroPortrait}
-                      alt="Ronnie Rappai"
+                      alt="Ronnie Rappai, UX/UI Designer and Product Designer from Kerala, India"
+                      width={186}
+                      height={196}
+                      fetchPriority="high"
                       loading="eager"
                       decoding="sync"
                       className="h-full w-full object-cover"
@@ -1500,7 +1518,7 @@ export default function HomePage() {
         </div>
       )}
 
-      {assetsLoaded && <SiteFooter />}
+      <SiteFooter />
     </div>
   );
 }

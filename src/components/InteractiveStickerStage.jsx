@@ -20,6 +20,8 @@ export default function InteractiveStickerStage({
   wordmark = 'RONNIE',
   dark = true,
   variant = 'footer',
+  asHeading = false,
+  srSubtitle = '',
   className = '',
 }) {
   const stageRef = useRef(null);
@@ -115,16 +117,29 @@ export default function InteractiveStickerStage({
       className={`relative flex w-full items-center justify-center py-14 sm:py-20 select-none overflow-visible ${className}`}
     >
       {/* Centerpiece Nekta Display Wordmark */}
-      <div
-        aria-label={wordmark}
-        className={`font-display pointer-events-none whitespace-nowrap text-center font-normal uppercase leading-[0.88] tracking-[0.04em] ${
-          wordmark.length > 7
-            ? 'text-[clamp(2.45rem,11.2vw,9.2rem)]'
-            : 'text-[clamp(3.6rem,20vw,16.5rem)]'
-        } ${dark ? 'text-white' : 'text-[#111212]'}`}
-      >
-        {wordmark}
-      </div>
+      {asHeading ? (
+        <h1
+          className={`font-display pointer-events-none whitespace-nowrap text-center font-normal uppercase leading-[0.88] tracking-[0.04em] ${
+            wordmark.length > 7
+              ? 'text-[clamp(2.45rem,11.2vw,9.2rem)]'
+              : 'text-[clamp(3.6rem,20vw,16.5rem)]'
+          } ${dark ? 'text-white' : 'text-[#111212]'}`}
+        >
+          {wordmark}
+          {srSubtitle && <span className="sr-only">{srSubtitle}</span>}
+        </h1>
+      ) : (
+        <div
+          aria-label={wordmark}
+          className={`font-display pointer-events-none whitespace-nowrap text-center font-normal uppercase leading-[0.88] tracking-[0.04em] ${
+            wordmark.length > 7
+              ? 'text-[clamp(2.45rem,11.2vw,9.2rem)]'
+              : 'text-[clamp(3.6rem,20vw,16.5rem)]'
+          } ${dark ? 'text-white' : 'text-[#111212]'}`}
+        >
+          {wordmark}
+        </div>
+      )}
 
       {variant === 'contact' ? (
         <>

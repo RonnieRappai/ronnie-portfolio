@@ -12,6 +12,7 @@ import {
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import ScrubParagraph from '../components/ScrubParagraph';
+import SeoHead from '../components/SeoHead';
 import {
   SelectionBox,
   FolderBadge,
@@ -120,6 +121,22 @@ export default function DeshKeyboardPage() {
 
   return (
     <div ref={pageRef} className="min-h-screen bg-white text-[#111212]">
+      <SeoHead
+        title="Desh Keyboard UX Audit & Onboarding Case Study — Ronnie Rappai"
+        description="UX/UI case study by Ronnie Rappai auditing Desh Keyboard across age groups and designing optional Malayalam and audio-assisted onboarding for older and first-time users."
+        path="/work/desh-keyboard"
+        type="article"
+        article={{
+          headline: 'Desh Keyboard — UX Audit & Accessible Malayalam Onboarding',
+          keywords:
+            'Desh Keyboard UX audit, Ronnie Rappai, UX Designer Kerala, accessible onboarding, Malayalam keyboard UX',
+        }}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Case Studies', path: '/work' },
+          { name: 'Desh Keyboard', path: '/work/desh-keyboard' },
+        ]}
+      />
       <SiteHeader />
 
       <main className="overflow-x-clip w-full max-w-full nudge-grid-canvas pt-10 pb-20">
@@ -143,6 +160,10 @@ export default function DeshKeyboardPage() {
 
               <h1 className="mt-4 font-display text-[clamp(2.8rem,7vw,5.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.02em] text-[#111212]">
                 DESH KEYBOARD
+                <span className="sr-only">
+                  {' '}
+                  — UX Audit &amp; Accessible Malayalam Onboarding Case Study by Ronnie Rappai
+                </span>
               </h1>
 
               <p className="mt-6 max-w-[640px] font-editorial text-[22px] sm:text-[26px] lg:text-[30px] font-medium leading-[1.25] tracking-[-0.02em] text-[#111212]">

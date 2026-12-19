@@ -1,8 +1,36 @@
 {
+  "redirects": [
+    {
+      "source": "/classmate",
+      "destination": "/work/desh-keyboard",
+      "permanent": true
+    },
+    {
+      "source": "/enigma",
+      "destination": "/work/samsgec",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|assets/|doodles/|fonts/|sitemap\\.xml|robots\\.txt|favicon\\.png|og-cover\\.png|Ronnie_Rappai_Resume\\.pdf).*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
     }
   ]
 }

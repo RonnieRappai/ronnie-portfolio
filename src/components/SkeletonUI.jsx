@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ImageBroken } from '@phosphor-icons/react';
 
 /**
@@ -29,8 +29,16 @@ export function SkeletonImg({
   onError,
   ...rest
 }) {
+  const imgRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [errored, setErrored] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
 
   return (
     <span className={`block overflow-hidden ${wrapperClassName}`}>
@@ -61,6 +69,7 @@ export function SkeletonImg({
         </span>
       ) : (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           onLoad={(e) => {
